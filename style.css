@@ -2097,3 +2097,8 @@ body {
 }
 .contact-section .cta-box h3 { color: #0f172a; }
 .contact-section .cta-box p { color: #475569; }
+
+/* Adoucir la transition sombre -> clair en haut de la première section claire */
+#about {
+    background: linear-gradient(to bottom, #020617 0, #060d1c 45px, #f5f8fc 110px) !important;
+}

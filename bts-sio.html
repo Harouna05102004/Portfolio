@@ -486,83 +486,128 @@
     <!-- ===== 2EME ANNEE ===== -->
     <div class="tab-content" id="tab-an2">
 
+        <!-- Projet phare : Clean Elephant -->
         <div style="max-width:1200px;margin:0 auto 30px;padding:0 30px;">
-            <div style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(157,80,187,0.08));border:1px dashed rgba(0,212,255,0.3);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:12px;">
-                <i class="fas fa-clock" style="color:var(--accent-cyan);"></i>
-                <p style="margin:0;color:var(--accent-cyan);font-size:0.92rem;">Compétences de 2ème année — En cours d'acquisition (2026 – 2027)</p>
+            <div class="stage-banner" style="border-color:rgba(0,212,255,0.3);">
+                <div class="stage-logo" style="background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));">
+                    <i class="fas fa-network-wired" style="color:#fff;font-size:2.4rem;"></i>
+                </div>
+                <div class="stage-info">
+                    <h2>Projet phare : Clean Elephant (homelab Proxmox)</h2>
+                    <p><i class="fas fa-server"></i> Système d'information complet · Projet E5 en binôme avec Noah Fine</p>
+                    <p><i class="fas fa-cubes"></i> Proxmox VE · Active Directory · OPNsense · GLPI · Checkmk · VPN WireGuard · jumphost</p>
+                    <a href="clean-elephant.html" class="btn-download" style="margin-top:14px;display:inline-flex;">
+                        <i class="fas fa-arrow-right"></i> Voir le projet complet
+                    </a>
+                </div>
             </div>
+        </div>
+
+        <div class="legend">
+            <span><span class="status-pill status-done">✓ Acquis</span> Compétence validée par un projet</span>
+            <span><span class="status-pill status-progress">⟳ En cours</span> En cours de finalisation</span>
         </div>
 
         <div class="comp-grid">
 
-            <a href="tp-apache-https.html" class="comp-ref-card">
+            <a href="clean-elephant.html" class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">TP SISR</span>
-                    <span class="status-pill status-progress">⟳ En cours</span>
+                    <span class="code">Réseau</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
                 </div>
-                <div class="title-comp">Hébergement Web mutualisé & HTTPS (Apache)</div>
-                <div class="desc">Installation d'Apache sur Debian 12, création d'un fichier VirtualHost, génération d'un certificat auto-signé SSL/TLS et passage du site de HTTP à HTTPS (redirection port 80 → 443).</div>
-                <div class="detail-link"><span>Voir le détail</span><i class="fas fa-arrow-right"></i></div>
+                <div class="title-comp">Concevoir une solution d'infrastructure réseau</div>
+                <div class="desc">Architecture du SI Clean Elephant : deux réseaux (vmbr0 / vmbr1), pare-feu OPNsense, plan d'adressage et schéma documenté.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
             </a>
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C12</span>
-                    <span class="status-pill status-progress">⟳ En cours</span>
-                </div>
-                <div class="title-comp">Supervision et disponibilité des services</div>
-                <div class="desc">Mise en place de la supervision avec Checkmk (projet Clean Elephant) : installation sur VM, agents sur hôtes distants et suivi de la disponibilité des services.</div>
-                <div class="detail-link"><span>En cours de réalisation</span><i class="fas fa-hourglass-half"></i></div>
-            </div>
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C18</span>
-                    <span class="status-pill status-progress">⟳ En cours</span>
-                </div>
-                <div class="title-comp">Cloud et virtualisation avancée</div>
-                <div class="desc">Virtualisation sous Proxmox VE (projet M2L) : hyperviseur, machines virtuelles, routeur et switch PoE pour une infrastructure réseau complète.</div>
-                <div class="detail-link"><span>En cours de réalisation</span><i class="fas fa-hourglass-half"></i></div>
-            </div>
 
             <a href="clean-elephant.html" class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">E5</span>
-                    <span class="status-pill status-progress">⟳ En cours</span>
+                    <span class="code">Déploiement</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
                 </div>
-                <div class="title-comp">Projet E5 · Clean Elephant (SI)</div>
-                <div class="desc">Système d'information complet en binôme sous Proxmox : Active Directory, OPNsense, GLPI, Checkmk, VPN WireGuard, jumphost et serveur web.</div>
-                <div class="detail-link"><span>Voir le projet</span><i class="fas fa-arrow-right"></i></div>
+                <div class="title-comp">Installer, tester et déployer une infrastructure</div>
+                <div class="desc">Déploiement des serveurs en machines virtuelles et conteneurs LXC sous Proxmox VE, mise en service et tests de fonctionnement.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
             </a>
 
-            <div class="comp-ref-card upcoming">
+            <a href="clean-elephant.html" class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C2</span>
-                    <span class="status-pill status-upcoming">À venir</span>
+                    <span class="code">Supervision</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
                 </div>
-                <div class="title-comp">Exploitation des données</div>
-                <div class="desc">Analyse et exploitation des données du SI. Tableaux de bord, rapports et indicateurs de performance.</div>
-                <div class="detail-link"><span>Non encore réalisé</span><i class="fas fa-lock"></i></div>
-            </div>
+                <div class="title-comp">Exploiter, dépanner et superviser les services</div>
+                <div class="desc">Supervision avec Checkmk (agents chiffrés TLS) : disponibilité des serveurs et services, alertes en cas de problème.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
 
-            <div class="comp-ref-card upcoming">
+            <a href="clean-elephant.html" class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C8</span>
-                    <span class="status-pill status-upcoming">À venir</span>
+                    <span class="code">Parc</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
                 </div>
-                <div class="title-comp">Sécurisation des équipements et des usages</div>
-                <div class="desc">Audit de sécurité, durcissement des systèmes, politique de sécurité et conformité RGPD.</div>
-                <div class="detail-link"><span>Non encore réalisé</span><i class="fas fa-lock"></i></div>
-            </div>
+                <div class="title-comp">Gérer le patrimoine informatique</div>
+                <div class="desc">Inventaire du parc et gestion ITIL avec GLPI, relié à l'annuaire Active Directory en LDAP.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
 
-            <div class="comp-ref-card upcoming">
+            <a href="clean-elephant.html" class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C20</span>
-                    <span class="status-pill status-upcoming">À venir</span>
+                    <span class="code">Support</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
                 </div>
-                <div class="title-comp">Automatisation et scripting</div>
-                <div class="desc">Automatisation des tâches d'administration via PowerShell, Python et Ansible (infrastructure as code).</div>
-                <div class="detail-link"><span>Non encore réalisé</span><i class="fas fa-lock"></i></div>
+                <div class="title-comp">Répondre aux incidents et aux demandes (ITIL)</div>
+                <div class="desc">Gestion des tickets, demandes et incidents via GLPI : catégorisation, priorité et suivi (principes ITIL).</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="tp-apache-https.html" class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Services</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Mettre à disposition un service informatique</div>
+                <div class="desc">Hébergement web sécurisé (Apache, VirtualHost, HTTPS) et services VoIP / cloud (Asterisk, Nextcloud) sous Debian 12.</div>
+                <div class="detail-link"><span>Voir le TP Apache / HTTPS</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="clean-elephant.html" class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Sécurité</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Sécuriser les équipements et les usages</div>
+                <div class="desc">Pare-feu OPNsense (tout bloqué sauf nécessaire), bastion SSH (jumphost) et accès distant unique par VPN WireGuard.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="clean-elephant.html" class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Cyber</span>
+                    <span class="status-pill status-progress">⟳ En cours</span>
+                </div>
+                <div class="title-comp">Garantir disponibilité, intégrité et confidentialité</div>
+                <div class="desc">Chiffrement des flux (TLS), défense en profondeur, stratégie de sauvegarde avec restauration testée et respect du RGPD.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="clean-elephant.html" class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Projet</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Travailler en mode projet</div>
+                <div class="desc">Projet mené en binôme : planning, jalons, répartition des tâches et documentation (gestion de projet).</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <div class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Pro</span>
+                    <span class="status-pill status-progress">⟳ En cours</span>
+                </div>
+                <div class="title-comp">Organiser son développement professionnel</div>
+                <div class="desc">Veille technologique, portfolio en ligne et préparation de certifications (cybersécurité, cloud).</div>
+                <div class="detail-link"><span>En continu</span><i class="fas fa-hourglass-half"></i></div>
             </div>
 
         </div>
