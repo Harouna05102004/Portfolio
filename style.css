@@ -2008,97 +2008,88 @@ body {
     .pdf-modal-title { font-size: 0.82rem; }
 }
 
-/* ==================== OPTION C — THÈME HYBRIDE (sections claires) ==================== */
-/* Navbar + hero restent sombres (avec les particules). Les sections du dessous passent en clair. */
-.about-section,
-.recent-projects,
-.contact-section {
-    background: #f5f8fc !important;
-    color: #0f172a;
-    position: relative;
-    z-index: 1;               /* au-dessus du canvas de particules */
+/* ==================== THÈME CLAIR GLOBAL (toutes les pages) ==================== */
+/* Bascule la palette en clair via les variables : toutes les pages passent au blanc.
+   La navbar et le hero de l'accueil restent sombres pour garder l'identité visuelle. */
+:root {
+    --bg-primary: #f5f8fc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eef3fa;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-dim: #64748b;
+    --glass-bg: #ffffff;
+    --glass-border: #e4e9f2;
+    --card-border: #e4e9f2;
+    --shadow-sm: 0 2px 8px rgba(2,6,23,0.05);
+    --shadow: 0 10px 30px rgba(2,6,23,0.07);
+    --shadow-lg: 0 20px 45px rgba(2,6,23,0.10);
+    --shadow-accent: 0 15px 40px rgba(0,212,255,0.18);
 }
+
+body { background: var(--bg-primary) !important; color: var(--text-primary); }
+
+/* Fond clair opaque : les particules sombres ne sont plus pertinentes */
+canvas#bg-canvas { display: none !important; }
+
+/* --- Navbar : on la garde sombre avec texte clair --- */
+.navbar { background: #020b1a !important; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.navbar .menu a,
+.navbar .menu li a { color: #e2e8f0; }
+.navbar .menu a:hover,
+.navbar .menu a.active,
+.navbar .menu li a:hover,
+.navbar .menu li a.active { color: var(--accent-cyan); }
+
+/* --- Hero de l'accueil : reste sombre avec un dégradé soigné --- */
+.hero-section {
+    background:
+        radial-gradient(1100px 560px at 72% -10%, rgba(0,212,255,0.14), transparent 60%),
+        radial-gradient(900px 520px at 8% 115%, rgba(157,80,187,0.12), transparent 60%),
+        linear-gradient(180deg, #020617 0%, #0a1326 100%);
+    color: #ffffff;
+}
+.hero-section .hero-text h1 { color: #ffffff; }
+.hero-section .hero-text h2,
+.hero-section .hero-text p { color: #cbd5e1; }
+
+/* Navigation latérale à points (accueil) lisible sur fond clair */
+.side-nav { display: none !important; }
+.side-nav-item.active .side-label { color: #0f172a; }
+
+/* Pied de page clair et discret */
+.footer { background: #ffffff !important; border-top: 1px solid #e4e9f2; }
 
 /* Titres de section en sombre (le mot en dégradé garde son dégradé) */
-.about-section .section-title,
-.recent-projects .section-title,
-.contact-section .section-title { color: #0f172a; }
+.section-title { color: #0f172a; }
 
-/* --- À propos : textes --- */
-.about-section .about-text .lead { color: #334155; }
-.about-section .about-text p { color: #475569; }
-.about-section .about-text strong { color: #0e7490; }
-
-/* --- Cartes statistiques --- */
-.about-section .stat-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
-}
-.about-section .stat-label { color: #64748b; }
-
-/* --- Cartes d'expertise --- */
-.about-section .expertise-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
-}
-.about-section .expertise-card h3 { color: #0f172a; }
-.about-section .expertise-card p { color: #475569; }
-
-/* --- Cartes projets (sections "Projets récents" ET "Réalisations documentées") --- */
-.recent-projects .project-card,
-.about-section .project-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
-}
-.recent-projects .project-card.featured,
-.about-section .project-card.featured {
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(157, 80, 187, 0.08));
-    border-color: rgba(0, 212, 255, 0.3);
-}
-.recent-projects .project-content h3,
-.about-section .project-content h3 { color: #0f172a; }
-.recent-projects .project-content p,
-.about-section .project-content p { color: #475569; }
-.recent-projects .project-tags span,
-.about-section .project-tags span {
+/* Emphase et tags (accueil) */
+.about-text strong { color: #0e7490; }
+.project-tags span {
     background: rgba(8, 145, 178, 0.08);
     border-color: #0891b2;
     color: #0e7490;
 }
-
-/* Boutons "Documentation" sur fond clair */
-.about-section .btn-secondary {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #0f172a;
-}
-.about-section .btn-secondary:hover {
-    background: var(--accent-purple);
-    border-color: var(--accent-purple);
-    color: #ffffff;
-}
-
-/* --- Contact --- */
-.contact-section .contact-info .lead { color: #334155; }
-.contact-section .contact-method {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.05);
-}
-.contact-section .contact-method:hover { border-color: var(--accent-cyan); }
-.contact-section .contact-method strong { color: #0f172a; }
-.contact-section .contact-method span { color: #64748b; }
-.contact-section .cta-box {
+.project-card.featured {
     background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(157, 80, 187, 0.08));
-    border: 1px solid #dbe4f0;
+    border-color: rgba(0, 212, 255, 0.3);
 }
-.contact-section .cta-box h3 { color: #0f172a; }
-.contact-section .cta-box p { color: #475569; }
+/* Boutons secondaires sur fond clair */
+.btn-secondary { background:#ffffff; border:1px solid #cbd5e1; color:#0f172a; }
+.btn-secondary:hover { background: var(--accent-purple); border-color: var(--accent-purple); color:#fff; }
 
-/* Adoucir la transition sombre -> clair en haut de la première section claire */
-#about {
-    background: linear-gradient(to bottom, #020617 0, #060d1c 45px, #f5f8fc 110px) !important;
+/* Transition douce sombre -> clair sous le hero de l'accueil */
+.about-section {
+    background: linear-gradient(to bottom, #020617 0, #060d1c 40px, #f5f8fc 120px) !important;
 }
+/* --- Hero accueil : cartes en verre sombre, cohérentes sur fond sombre --- */
+.hero-section .glass-card { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.12) !important; box-shadow: none !important; }
+.hero-section .glass-card h1,
+.hero-section .glass-card h2,
+.hero-section .glass-card h3,
+.hero-section .glass-card h4 { color: #ffffff; }
+.hero-section .glass-card p,
+.hero-section .glass-card .social-links a span,
+.hero-section .glass-card .tags span,
+.hero-section .glass-card li { color: #cbd5e1; }
+.hero-section .badge-accent { background: rgba(255,255,255,0.05); }

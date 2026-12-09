@@ -17,10 +17,10 @@
         :root {
             --accent-cyan: #00d4ff;
             --accent-purple: #9d50bb;
-            --bg-dark: #020617;
-            --card-bg: #0f172a;
+            --bg-dark: #f5f8fc;
+            --card-bg: #ffffff;
         }
-        body { background-color: var(--bg-dark); color: white; font-family: 'Inter', sans-serif; margin: 0; }
+        body { background-color: var(--bg-dark); color: #0f172a; font-family: 'Inter', sans-serif; margin: 0; }
 
         .gradient-text {
             background: linear-gradient(90deg, #00d4ff, #9d50bb);
@@ -369,6 +369,17 @@
             .stage-info p { justify-content: center; }
         }
 
+    
+        /* ===== Thème clair : contraste cartes & navbar ===== */
+        body { color: #0f172a; }
+        .navbar .menu li a { color: #e2e8f0; }
+        .navbar .menu li a:hover, .navbar .menu li a.active { color: var(--accent-cyan); }
+        .comp-card, .comp-ref-card { border: 1px solid #e4e9f2 !important; box-shadow: 0 10px 30px rgba(2,6,23,0.06) !important; }
+        .comp-card ul li, .comp-card p, .comp-ref-card .desc { color: #475569; }
+        .title-comp, .comp-card h3, .comp-card-title { color: #0f172a; }
+        .project-card { border: 1px solid #e4e9f2 !important; box-shadow: 0 10px 30px rgba(2,6,23,0.06) !important; }
+        .legend { color: #475569; }
+            .comp-ref-card .title-comp { color: #0f172a !important; }
     </style>
 </head>
 <body>
@@ -616,18 +627,18 @@
     <!-- ===== ENTREPRISE (STAGE) ===== -->
     <div class="tab-content" id="tab-entreprise">
 
-        <!-- Bandeau stage avec logo DSDEN -->
-        <div style="max-width:1200px;margin:0 auto 40px;padding:0 30px;">
+        <!-- Bandeau Stage 1ère année -->
+        <div style="max-width:1200px;margin:0 auto 24px;padding:0 30px;">
             <div class="stage-banner">
                 <div class="stage-logo">
                     <img src="images/logo-dsden.png" alt="DSDEN 95" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;stage-logo-fallback&quot;><i class=&quot;fas fa-building&quot;></i></div>')">
                 </div>
                 <div class="stage-info">
-                    <h2>Stage · EMIP 95 · DSDEN du Val-d'Oise</h2>
+                    <h2>Stage de 1ère année · EMIP 95</h2>
                     <p><i class="fas fa-map-marker-alt"></i> Cergy · DRASI, Académie de Versailles · Service Opérations de Proximité</p>
-                    <p><i class="fas fa-calendar-alt"></i> Deux périodes : mai-juin 2026 et novembre-décembre 2026</p>
+                    <p><i class="fas fa-calendar-alt"></i> Mai - juin 2026</p>
                     <p><i class="fas fa-user-tie"></i> Tuteur : Guillaume Borgne</p>
-                    <p style="color:#94a3b8;margin-top:10px;font-size:0.9rem;">Support et assistance aux utilisateurs, gestion de parc, masterisation, déploiement, interventions réseau, virtualisation et supervision pour les établissements du Val-d'Oise.</p>
+                    <p style="color:#94a3b8;margin-top:10px;font-size:0.9rem;">Découverte du service, support et assistance aux utilisateurs, gestion de parc, masterisation et maintenance matérielle.</p>
                 </div>
             </div>
         </div>
@@ -654,7 +665,7 @@
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Gestion du parc et des ressources</div>
-                <div class="desc">Réception d'un lot de 200 PC Lenovo ThinkPad, inventaire via OZV, déploiement de 21 écrans, attribution de postes et suivi du matériel.</div>
+                <div class="desc">Réception d'un lot de 200 PC Lenovo ThinkPad, inventaire via OZV, déploiement de 22 écrans, attribution de postes et suivi du matériel.</div>
                 <div class="detail-link"><span>Gestion de parc</span><i class="fas fa-boxes"></i></div>
             </div>
 
@@ -668,36 +679,6 @@
                 <div class="detail-link"><span>Déploiement</span><i class="fas fa-clone"></i></div>
             </div>
 
-            <div class="comp-ref-card" style="border-left-color:#0078d4;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C17</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Réinstallation complète d'une baie réseau</div>
-                <div class="desc">Dépose et réinstallation d'une baie (switch HP PoE, routeur, brassage), mise en place d'un code couleur et tests de connectivité RJ45 / Wi-Fi.</div>
-                <div class="detail-link"><span>Infrastructure réseau</span><i class="fas fa-network-wired"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:var(--accent-purple);">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C12</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Supervision avec CheckMK</div>
-                <div class="desc">Installation de CheckMK sur VM, configuration d'un agent sur hôte distant, analyse des remontées (CPU, RAM, services, disponibilité NAS).</div>
-                <div class="detail-link"><span>Supervision</span><i class="fas fa-chart-line"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:#10b981;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C++</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Virtualisation avec Proxmox</div>
-                <div class="desc">Installation de Proxmox VE (hyperviseur type 1) en environnement de test, comparaison des solutions et prise en main de la virtualisation.</div>
-                <div class="detail-link"><span>Virtualisation</span><i class="fas fa-server"></i></div>
-            </div>
-
             <div class="comp-ref-card" style="border-left-color:var(--accent-orange);">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C14</span>
@@ -708,14 +689,74 @@
                 <div class="detail-link"><span>Hardware</span><i class="fas fa-tools"></i></div>
             </div>
 
+        </div>
+
+        <!-- Bandeau Stage 2ème année -->
+        <div style="max-width:1200px;margin:48px auto 24px;padding:0 30px;">
+            <div class="stage-banner" style="border-color:rgba(0,212,255,0.3);">
+                <div class="stage-logo">
+                    <img src="images/logo-dsden.png" alt="DSDEN 95" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;stage-logo-fallback&quot;><i class=&quot;fas fa-building&quot;></i></div>')">
+                </div>
+                <div class="stage-info">
+                    <h2>Stage de 2ème année · EMIP 95</h2>
+                    <p><i class="fas fa-map-marker-alt"></i> Cergy · DRASI, Académie de Versailles · Service Opérations de Proximité</p>
+                    <p><i class="fas fa-calendar-alt"></i> Novembre - décembre 2026</p>
+                    <p><i class="fas fa-user-tie"></i> Tuteur : Guillaume Borgne</p>
+                    <p style="color:#94a3b8;margin-top:10px;font-size:0.9rem;">Missions plus techniques : infrastructure réseau, virtualisation Proxmox, supervision CheckMK, maquettes Cisco et interventions sur site.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="comp-grid">
+
+            <div class="comp-ref-card" style="border-left-color:#0078d4;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">C17</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Réinstallation complète d'une baie réseau</div>
+                <div class="desc">Dépose et réinstallation d'une baie (switch HP PoE, routeur, brassage), mise en place d'un code couleur et tests de connectivité RJ45 / Wi-Fi.</div>
+                <div class="detail-link"><span>Infrastructure réseau</span><i class="fas fa-network-wired"></i></div>
+            </div>
+
+            <div class="comp-ref-card" style="border-left-color:#10b981;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">C++</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Virtualisation avec Proxmox</div>
+                <div class="desc">Installation d'un serveur Proxmox VE (Dell PowerEdge R340) de test pour un lycée : adressage statique, ponts réseau et machines virtuelles.</div>
+                <div class="detail-link"><span>Virtualisation</span><i class="fas fa-server"></i></div>
+            </div>
+
+            <div class="comp-ref-card" style="border-left-color:var(--accent-purple);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">C12</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Supervision avec CheckMK</div>
+                <div class="desc">Découverte de CheckMK : installation, configuration d'un agent sur hôte distant et analyse des remontées (CPU, RAM, services, disponibilité).</div>
+                <div class="detail-link"><span>Supervision</span><i class="fas fa-chart-line"></i></div>
+            </div>
+
             <div class="comp-ref-card" style="border-left-color:#ef4444;">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C8</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Interventions sur site</div>
-                <div class="desc">Installation de PC enseignants, migration POP → IMAP en lycée, dépannage caméra de salle de réunion et tests Wi-Fi sur le terrain.</div>
+                <div class="desc">Installation de PC enseignants, migration de messagerie POP vers IMAP, dépannage d'une caméra de visioconférence AVer et tests Wi-Fi sur le terrain.</div>
                 <div class="detail-link"><span>Terrain</span><i class="fas fa-truck"></i></div>
+            </div>
+
+            <div class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Réseau</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Maquettes réseau (Cisco Packet Tracer)</div>
+                <div class="desc">Conception de maquettes réseau sous Cisco Packet Tracer pour préparer et tester des configurations avant intervention.</div>
+                <div class="detail-link"><span>Réseau</span><i class="fas fa-project-diagram"></i></div>
             </div>
 
         </div>
