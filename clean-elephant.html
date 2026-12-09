@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93C1CT31KL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-93C1CT31KL');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet E5 Clean Elephant | Harouna Diakité</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .ce-hero-sub { color: var(--text-dim); font-size: 1.05rem; margin-top: 8px; }
+
+        /* Schéma d'architecture */
+        .ce-schema {
+            display: block;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+        .ce-schema:hover { border-color: var(--accent-cyan); box-shadow: var(--shadow-accent); }
+        .ce-schema img { width: 100%; display: block; }
+        .ce-caption { color: var(--text-dim); font-size: 0.85rem; text-align: center; margin-top: 10px; }
+
+        /* Fiche technique du serveur */
+        .ce-specs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .ce-spec {
+            display: flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 12px 16px; font-size: 0.9rem;
+        }
+        .ce-spec i { color: var(--accent-cyan); }
+
+        /* Grille des services */
+        .ce-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px; margin-top: 10px;
+        }
+        .ce-service {
+            background: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 14px; padding: 20px;
+        }
+        .ce-service.vm { border-left-color: var(--accent-orange); }
+        .ce-service-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .ce-service-head h3 { font-size: 1.05rem; margin: 0; }
+        .ce-service p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.5; margin: 0; }
+        .ce-type {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px;
+            padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+        }
+        .ce-type.lxc { background: rgba(0,212,255,0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+        .ce-type.vm { background: rgba(255,140,0,0.12); color: var(--accent-orange); border: 1px solid var(--accent-orange); }
+        .ce-soon { font-size: 0.68rem; color: #94a3b8; border: 1px dashed #64748b; padding: 3px 9px; border-radius: 20px; }
+
+        /* Galerie */
+        .ce-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px; margin-top: 10px;
+        }
+        .ce-shot {
+            display: block; border: 1px solid var(--glass-border);
+            border-radius: 12px; overflow: hidden; background: var(--bg-secondary);
+            transition: var(--transition);
+        }
+        .ce-shot:hover { transform: translateY(-4px); border-color: var(--accent-cyan); box-shadow: var(--shadow-accent); }
+        .ce-shot img { width: 100%; height: 170px; object-fit: cover; object-position: top; display: block; }
+        .ce-shot span { display: block; padding: 10px 14px; font-size: 0.82rem; color: var(--text-secondary); }
+
+        /* Tableau référentiel */
+        .ce-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+        .ce-table td { padding: 10px 14px; border-bottom: 1px solid var(--card-border); vertical-align: top; color: var(--text-dim); }
+        .ce-table td:first-child { color: var(--accent-cyan); font-weight: 600; white-space: nowrap; width: 42%; }
+        .ce-table tr:last-child td { border-bottom: none; }
+
+        /* Prochaines étapes */
+        .ce-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .ce-next span {
+            background: rgba(157,80,187,0.1); border: 1px solid var(--accent-purple);
+            color: var(--accent-purple); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <nav class="navbar"><div class="max-width"><div class="logo"><a href="index.html">Harouna<span class="gradient-text">.</span></a></div></div></nav>
+
+    <main class="detail-page" style="max-width: 1000px;">
+        <a href="bts-sio.html" class="back-btn"><i class="fas fa-arrow-left"></i> Retour au BTS SIO</a>
+
+        <div class="status-badge"><span class="dot"></span> Projet E5 · BTS SIO SISR · 2ème année</div>
+        <h1 class="title" style="text-align: left; padding-top: 0; margin-bottom: 6px;">Projet <span class="gradient-text">Clean Elephant</span></h1>
+        <p class="ce-hero-sub">Conception et déploiement d'un système d'information complet, en binôme avec Noah Fine.</p>
+
+        <!-- Contexte -->
+        <section class="realisation">
+            <h2><i class="fas fa-building"></i> Contexte</h2>
+            <p><strong>Clean Elephant</strong> est une entreprise de nettoyage de vitres et surfaces vitrées, basée à Montmagny (95). En phase de croissance (passage de 2 à une douzaine de collaborateurs), ses informations (clients, devis, interventions) sont éparpillées dans des outils non centralisés.</p>
+            <p style="margin-top:12px;"><strong style="color:var(--accent-cyan);">Objectif :</strong> mettre en place un SI complet qui centralise les ressources, sécurise les données, gère le support (ITIL) et accompagne la croissance, pour une infrastructure dimensionnée jusqu'à 15 utilisateurs.</p>
+        </section>
+
+        <!-- Schéma d'architecture -->
+        <section class="realisation">
+            <h2><i class="fas fa-project-diagram"></i> Architecture de l'infrastructure</h2>
+            <a href="images/clean-elephant-infra.png" target="_blank" class="ce-schema" title="Ouvrir le schéma en grand">
+                <img src="images/clean-elephant-infra.png" alt="Schéma de l'infrastructure Clean Elephant">
+            </a>
+            <p class="ce-caption"><i class="fas fa-search-plus"></i> Cliquer pour agrandir le schéma</p>
+
+            <div class="ce-specs">
+                <div class="ce-spec"><i class="fas fa-server"></i> Mini PC sous Proxmox VE</div>
+                <div class="ce-spec"><i class="fas fa-microchip"></i> AMD Ryzen Embedded R2544 (8 cœurs)</div>
+                <div class="ce-spec"><i class="fas fa-memory"></i> 16 Go de RAM</div>
+                <div class="ce-spec"><i class="fas fa-hdd"></i> 1 To de stockage</div>
+            </div>
+        </section>
+
+        <!-- Les services -->
+        <section class="realisation">
+            <h2><i class="fas fa-layer-group"></i> Les services déployés</h2>
+            <p style="margin-bottom:18px;">Proxmox VE (hyperviseur de type 1) héberge toute l'infrastructure. Les services Linux légers tournent en <strong style="color:var(--accent-cyan);">conteneurs LXC</strong>, et les systèmes complets (Windows, pare-feu) en <strong style="color:var(--accent-orange);">machines virtuelles</strong>.</p>
+
+            <div class="ce-grid">
+                <div class="ce-service vm">
+                    <div class="ce-service-head"><h3>Windows Server</h3><span class="ce-type vm">VM</span></div>
+                    <p>Active Directory et DNS, domaine <code>cleanelephant.local</code>. Comptes organisés par OU et groupes, gestion des droits par profil.</p>
+                </div>
+                <div class="ce-service vm">
+                    <div class="ce-service-head"><h3>Pare-feu OPNsense</h3><span class="ce-type vm">VM</span></div>
+                    <p>Filtre les flux entre le réseau de la box et le LAN isolé. Tout est bloqué par défaut, sauf les flux nécessaires (ports 80 et 443 vers le serveur web).</p>
+                </div>
+                <div class="ce-service">
+                    <div class="ce-service-head"><h3>GLPI</h3><span class="ce-type lxc">LXC</span></div>
+                    <p>Gestion du parc informatique et des tickets ITIL. Authentification des utilisateurs sur l'annuaire via LDAP.</p>
+                </div>
+                <div class="ce-service">
+                    <div class="ce-service-head"><h3>Checkmk</h3><span class="ce-type lxc">LXC</span></div>
+                    <p>Supervision des serveurs et services, avec agents chiffrés en TLS. Vérification de la disponibilité et alertes en cas de problème.</p>
+                </div>
+                <div class="ce-service">
+                    <div class="ce-service-head"><h3>Serveur web</h3><span class="ce-type lxc">LXC</span></div>
+                    <p>Héberge le site vitrine et l'application de prise de rendez-vous en ligne (préparé par mon binôme).</p>
+                </div>
+                <div class="ce-service">
+                    <div class="ce-service-head"><h3>Jumphost</h3><span class="ce-type lxc">LXC</span></div>
+                    <p>Bastion SSH : seule porte d'entrée vers les serveurs du réseau isolé, pour limiter la surface d'attaque.</p>
+                </div>
+                <div class="ce-service">
+                    <div class="ce-service-head"><h3>VPN WireGuard</h3><span class="ce-type lxc">LXC</span></div>
+                    <p>Seul accès distant à l'infrastructure, via un tunnel chiffré. Pas de poste fixe : l'administration passe par le VPN.</p>
+                </div>
+                <div class="ce-service vm">
+                    <div class="ce-service-head"><h3>Poste client Windows 11</h3><span class="ce-soon">à venir</span></div>
+                    <p>Poste de test intégré au domaine, pour valider les stratégies de groupe (GPO) et l'accès via VPN.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Réseau & sécurité -->
+        <section class="realisation">
+            <h2><i class="fas fa-shield-halved"></i> Réseau et sécurité</h2>
+            <ul>
+                <li><strong>Segmentation réseau :</strong> <code>vmbr0</code> relié à la box (192.168.1.0/24) et <code>vmbr1</code>, un LAN isolé pour les serveurs de l'entreprise (192.168.10.0/24).</li>
+                <li><strong>Pare-feu OPNsense</strong> entre les deux réseaux : entrant limité au web vers les services autorisés, sortant limité (DNS, mises à jour), tout le reste bloqué.</li>
+                <li><strong>Bastion SSH (jumphost) :</strong> un seul point d'entrée SSH vers les serveurs.</li>
+                <li><strong>VPN WireGuard :</strong> unique accès distant, chiffré de bout en bout.</li>
+                <li><strong>Comptes et droits :</strong> organisation par OU et groupes Active Directory, politique de mots de passe.</li>
+                <li><strong>Protection des données :</strong> contrôle des accès, stratégie de sauvegarde avec restauration testée, respect du RGPD.</li>
+            </ul>
+        </section>
+
+        <!-- Galerie -->
+        <section class="realisation">
+            <h2><i class="fas fa-images"></i> Captures du système</h2>
+            <div class="ce-gallery">
+                <a href="images/ce-proxmox.png" target="_blank" class="ce-shot">
+                    <img src="images/ce-proxmox.png" alt="Proxmox VE"><span>Proxmox VE : les VM et conteneurs</span>
+                </a>
+                <a href="images/ce-ad-domaine.png" target="_blank" class="ce-shot">
+                    <img src="images/ce-ad-domaine.png" alt="Active Directory"><span>Active Directory : domaine cleanelephant.local</span>
+                </a>
+                <a href="images/ce-glpi.png" target="_blank" class="ce-shot">
+                    <img src="images/ce-glpi.png" alt="GLPI"><span>GLPI : tableau de bord du parc</span>
+                </a>
+                <a href="images/ce-checkmk.png" target="_blank" class="ce-shot">
+                    <img src="images/ce-checkmk.png" alt="Checkmk"><span>Checkmk : supervision des services</span>
+                </a>
+                <a href="images/ce-glpi-helpdesk.png" target="_blank" class="ce-shot">
+                    <img src="images/ce-glpi-helpdesk.png" alt="GLPI Helpdesk"><span>GLPI : portail d'aide (helpdesk)</span>
+                </a>
+                <a href="images/ce-minipc.jpg" target="_blank" class="ce-shot">
+                    <img src="images/ce-minipc.jpg" alt="Mini PC"><span>Le mini PC physique du homelab</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Couverture référentiel -->
+        <section class="realisation">
+            <h2><i class="fas fa-clipboard-check"></i> Couverture du référentiel E5</h2>
+            <p style="margin-bottom:12px;">Le projet répond aux contraintes obligatoires de l'épreuve :</p>
+            <table class="ce-table">
+                <tr><td>Infrastructure multi-machines</td><td>AD, serveur web, GLPI, supervision Checkmk</td></tr>
+                <tr><td>Gestion des accès</td><td>Groupes et droits Active Directory</td></tr>
+                <tr><td>Gestion des tickets (ITIL)</td><td>GLPI (demandes, incidents, SLA)</td></tr>
+                <tr><td>Application web (BDD + service externe)</td><td>Application de prise de RDV / devis en ligne</td></tr>
+                <tr><td>Site vitrine</td><td>Site Internet Clean Elephant (charte graphique)</td></tr>
+                <tr><td>Supervision et analyse du trafic</td><td>Indicateurs Checkmk</td></tr>
+                <tr><td>Continuité de service</td><td>Mesures de reprise sur les services critiques</td></tr>
+                <tr><td>Sauvegarde + test de restauration</td><td>Politique de sauvegarde documentée et testée</td></tr>
+                <tr><td>Sécurité et accès distants</td><td>OPNsense, jumphost SSH, VPN WireGuard</td></tr>
+                <tr><td>Documentation et gestion de projet</td><td>Schéma d'architecture, plan d'adressage, planning</td></tr>
+            </table>
+        </section>
+
+        <!-- Prochaines étapes -->
+        <section class="realisation">
+            <h2><i class="fas fa-forward"></i> Prochaines étapes</h2>
+            <div class="ce-next">
+                <span>Grafana (tableaux de bord)</span>
+                <span>Suricata (détection d'intrusion)</span>
+                <span>Wazuh (EDR / SIEM)</span>
+                <span>LDAPS et HTTPS (tout chiffrer)</span>
+                <span>GPO (postes du domaine)</span>
+                <span>Mise en ligne du site + prise de RDV</span>
+            </div>
+        </section>
+
+        <!-- Documents -->
+        <section class="realisation" style="text-align:center;">
+            <h2><i class="fas fa-folder-open"></i> Documents du projet</h2>
+            <p style="margin-bottom:20px;">Le cahier des charges complet et le rapport technique sur l'installation de Proxmox.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                <button class="btn-preview js-pdf-preview" data-pdf="cahier-des-charges-clean-elephant.pdf" data-title="Cahier des charges Clean Elephant">
+                    <i class="fas fa-eye"></i> Cahier des charges
+                </button>
+                <a href="cahier-des-charges-clean-elephant.pdf" download class="btn-secondary" style="display:inline-flex;">
+                    <i class="fas fa-download"></i> Télécharger
+                </a>
+                <button class="btn-preview js-pdf-preview" data-pdf="rapport-proxmox.pdf" data-title="Rapport technique Proxmox">
+                    <i class="fas fa-eye"></i> Rapport Proxmox
+                </button>
+                <a href="rapport-proxmox.pdf" download class="btn-secondary" style="display:inline-flex;">
+                    <i class="fas fa-download"></i> Télécharger
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script-animation.js"></script>
+</body>
+</html>

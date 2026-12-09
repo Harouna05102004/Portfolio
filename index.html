@@ -96,7 +96,7 @@
                                 <i class="fas fa-code"></i>
                                 Compétences
                             </a>
-                            <a href="cv.pdf" target="_blank" class="btn-secondary btn-doc">
+                            <a href="cv.pdf" target="_blank" class="btn-secondary btn-doc js-pdf-preview" data-pdf="cv.pdf" data-title="CV — Harouna Diakité">
                                 <i class="fas fa-file-pdf"></i>
                                 Mon CV
                             </a>
@@ -302,7 +302,7 @@
     <section class="about-section" style="background: radial-gradient(circle at bottom left, rgba(157, 80, 187, 0.05), transparent 70%);">
         <div class="max-width">
             <h2 class="section-title">Réalisations <span class="gradient-text">documentées</span></h2>
-            <p style="text-align: center; color: var(--text-dim); font-size: 1.1rem; margin-bottom: 50px;">
+            <p style="text-align: center; color: #475569; font-size: 1.1rem; margin-bottom: 50px;">
                 Documentation complète de mes projets BTS SIO avec procédures techniques détaillées
             </p>
             
@@ -442,10 +442,15 @@
                 <div class="cta-box">
                     <h3>Intéressé par mon profil ?</h3>
                     <p>Je recherche activement un stage à partir de mai 2026 dans le domaine de l'infrastructure IT ou de la cybersécurité.</p>
-                    <a href="cv.pdf" target="_blank" class="btn-primary">
-                        <i class="fas fa-download"></i>
-                        Télécharger mon CV
-                    </a>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button class="btn-preview js-pdf-preview" data-pdf="cv.pdf" data-title="CV — Harouna Diakité">
+                            <i class="fas fa-eye"></i> Prévisualiser
+                        </button>
+                        <a href="cv.pdf" target="_blank" class="btn-primary">
+                            <i class="fas fa-download"></i>
+                            Télécharger mon CV
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

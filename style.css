@@ -1874,3 +1874,226 @@ body {
     font-size: 1.3rem;
     letter-spacing: 1px;
 }
+/* ==================== APERÇU PDF (MODALE) ==================== */
+.pdf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.pdf-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+.pdf-modal {
+    background: #0f172a;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.pdf-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.pdf-modal-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pdf-modal-title i { color: #ff4d4d; }
+
+.pdf-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.pdf-modal-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #00d4ff, #9d50bb);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.pdf-modal-dl:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.35);
+}
+
+.pdf-modal-close {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.pdf-modal-close:hover { background: rgba(255, 77, 77, 0.2); border-color: #ff4d4d; }
+
+.pdf-modal-body { flex: 1; background: #1e293b; }
+.pdf-modal-body iframe { width: 100%; height: 100%; border: 0; }
+
+/* Bouton "Prévisualiser" réutilisable */
+.btn-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.btn-preview:hover {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .pdf-modal { height: 85vh; }
+    .pdf-modal-dl span { display: none; }
+    .pdf-modal-title { font-size: 0.82rem; }
+}
+
+/* ==================== OPTION C — THÈME HYBRIDE (sections claires) ==================== */
+/* Navbar + hero restent sombres (avec les particules). Les sections du dessous passent en clair. */
+.about-section,
+.recent-projects,
+.contact-section {
+    background: #f5f8fc !important;
+    color: #0f172a;
+    position: relative;
+    z-index: 1;               /* au-dessus du canvas de particules */
+}
+
+/* Titres de section en sombre (le mot en dégradé garde son dégradé) */
+.about-section .section-title,
+.recent-projects .section-title,
+.contact-section .section-title { color: #0f172a; }
+
+/* --- À propos : textes --- */
+.about-section .about-text .lead { color: #334155; }
+.about-section .about-text p { color: #475569; }
+.about-section .about-text strong { color: #0e7490; }
+
+/* --- Cartes statistiques --- */
+.about-section .stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+}
+.about-section .stat-label { color: #64748b; }
+
+/* --- Cartes d'expertise --- */
+.about-section .expertise-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+}
+.about-section .expertise-card h3 { color: #0f172a; }
+.about-section .expertise-card p { color: #475569; }
+
+/* --- Cartes projets (sections "Projets récents" ET "Réalisations documentées") --- */
+.recent-projects .project-card,
+.about-section .project-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+}
+.recent-projects .project-card.featured,
+.about-section .project-card.featured {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(157, 80, 187, 0.08));
+    border-color: rgba(0, 212, 255, 0.3);
+}
+.recent-projects .project-content h3,
+.about-section .project-content h3 { color: #0f172a; }
+.recent-projects .project-content p,
+.about-section .project-content p { color: #475569; }
+.recent-projects .project-tags span,
+.about-section .project-tags span {
+    background: rgba(8, 145, 178, 0.08);
+    border-color: #0891b2;
+    color: #0e7490;
+}
+
+/* Boutons "Documentation" sur fond clair */
+.about-section .btn-secondary {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+}
+.about-section .btn-secondary:hover {
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+    color: #ffffff;
+}
+
+/* --- Contact --- */
+.contact-section .contact-info .lead { color: #334155; }
+.contact-section .contact-method {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.05);
+}
+.contact-section .contact-method:hover { border-color: var(--accent-cyan); }
+.contact-section .contact-method strong { color: #0f172a; }
+.contact-section .contact-method span { color: #64748b; }
+.contact-section .cta-box {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(157, 80, 187, 0.08));
+    border: 1px solid #dbe4f0;
+}
+.contact-section .cta-box h3 { color: #0f172a; }
+.contact-section .cta-box p { color: #475569; }

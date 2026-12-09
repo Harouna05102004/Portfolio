@@ -443,3 +443,55 @@ function initSideNav() {
 document.addEventListener('DOMContentLoaded', () => {
     initSideNav();
 });
+// ==================== APERÇU PDF (MODALE) ==================== //
+function initPdfPreview() {
+    // Créer la modale une seule fois
+    const overlay = document.createElement('div');
+    overlay.className = 'pdf-modal-overlay';
+    overlay.innerHTML = `
+        <div class="pdf-modal" role="dialog" aria-modal="true">
+            <div class="pdf-modal-header">
+                <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i><span class="pdf-modal-name">Document</span></div>
+                <div class="pdf-modal-actions">
+                    <a class="pdf-modal-dl" href="#" download><i class="fas fa-download"></i><span>Télécharger</span></a>
+                    <button class="pdf-modal-close" aria-label="Fermer">&times;</button>
+                </div>
+            </div>
+            <div class="pdf-modal-body"><iframe title="Aperçu PDF"></iframe></div>
+        </div>`;
+    document.body.appendChild(overlay);
+
+    const iframe = overlay.querySelector('iframe');
+    const dl = overlay.querySelector('.pdf-modal-dl');
+    const nameEl = overlay.querySelector('.pdf-modal-name');
+    const closeBtn = overlay.querySelector('.pdf-modal-close');
+
+    function openModal(pdf, title) {
+        iframe.src = pdf;
+        dl.href = pdf;
+        nameEl.textContent = title || pdf;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        overlay.classList.remove('open');
+        iframe.src = '';
+        document.body.style.overflow = '';
+    }
+
+    // Ouvrir depuis tout élément .js-pdf-preview
+    document.querySelectorAll('.js-pdf-preview').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal(el.getAttribute('data-pdf'), el.getAttribute('data-title'));
+        });
+    });
+
+    // Fermeture
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+}
+
+document.addEventListener('DOMContentLoaded', initPdfPreview);

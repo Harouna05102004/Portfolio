@@ -110,9 +110,14 @@
         <section class="realisation" style="text-align: center;">
             <h2><i class="fas fa-file-pdf"></i> Documentation complète</h2>
             <p>Le pas-à-pas détaillé avec toutes les captures d'écran est disponible en PDF.</p>
-            <a href="tp-apache-https.pdf" target="_blank" class="btn-primary" style="display:inline-flex;">
-                <i class="fas fa-download"></i> Télécharger la documentation (PDF)
-            </a>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                <button class="btn-preview js-pdf-preview" data-pdf="tp-apache-https.pdf" data-title="TP Apache & HTTPS">
+                    <i class="fas fa-eye"></i> Prévisualiser
+                </button>
+                <a href="tp-apache-https.pdf" target="_blank" class="btn-primary" style="display:inline-flex;">
+                    <i class="fas fa-download"></i> Télécharger la documentation (PDF)
+                </a>
+            </div>
         </section>
     </main>
 
