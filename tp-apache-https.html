@@ -31,7 +31,7 @@
         </section>
 
         <section class="realisation">
-            <h2><i class="fas fa-server"></i> Étape 1 — Installation d'Apache</h2>
+            <h2><i class="fas fa-server"></i> Étape 1 · Installation d'Apache</h2>
             <p>Connexion SSH à la VM, puis passage en super-utilisateur et installation du serveur web.</p>
             <ul>
                 <li>Connexion : <code>ssh harouna@172.20.10.3</code> (clé bloquée ? <code>ssh-keygen -R 172.20.10.3</code>)</li>
@@ -43,18 +43,18 @@
         </section>
 
         <section class="realisation">
-            <h2><i class="fas fa-toggle-on"></i> Étape 2 — Activation des modules SSL</h2>
+            <h2><i class="fas fa-toggle-on"></i> Étape 2 · Activation des modules SSL</h2>
             <p>Activation du chiffrement SSL/TLS et de la réécriture pour la redirection HTTP → HTTPS.</p>
             <ul>
-                <li><code>a2enmod ssl</code> — active le module SSL</li>
-                <li><code>a2enmod rewrite</code> — active la réécriture d'URL</li>
-                <li><code>systemctl restart apache2</code> — applique la configuration</li>
+                <li><code>a2enmod ssl</code> · active le module SSL</li>
+                <li><code>a2enmod rewrite</code> · active la réécriture d'URL</li>
+                <li><code>systemctl restart apache2</code> · applique la configuration</li>
                 <li>Vérification : <code>a2query -m ssl</code> → <em>ssl (enabled by site administrator)</em></li>
             </ul>
         </section>
 
         <section class="realisation">
-            <h2><i class="fas fa-certificate"></i> Étape 3 — Certificat auto-signé SSL/TLS</h2>
+            <h2><i class="fas fa-certificate"></i> Étape 3 · Certificat auto-signé SSL/TLS</h2>
             <p>Génération d'un certificat auto-signé valable 10 ans (clé RSA 4096 bits, signature SHA-512).</p>
             <div class="evidence" style="border-left-color: var(--accent);">
                 <i class="fas fa-terminal"></i> <code>openssl req -newkey rsa:4096 -x509 -sha512 -out mycert.pem -keyout mykey.key -days 3650</code>
@@ -67,7 +67,7 @@
         </section>
 
         <section class="realisation">
-            <h2><i class="fas fa-file-code"></i> Étape 4 — Fichier de configuration VirtualHost</h2>
+            <h2><i class="fas fa-file-code"></i> Étape 4 · Fichier de configuration VirtualHost</h2>
             <p>Création du fichier <code>/etc/apache2/sites-available/mon-site.conf</code> avec deux blocs : un bloc HTTP (port 80) qui redirige tout le trafic vers HTTPS, et un bloc HTTPS (port 443) qui assure la liaison sécurisée.</p>
             <div class="evidence" style="border-left-color: var(--accent-cyan); font-family: monospace; white-space: pre-wrap; font-size: 0.82rem; line-height: 1.6;">&lt;VirtualHost *:80&gt;
     ServerName 172.20.10.3
@@ -97,7 +97,7 @@
         </section>
 
         <section class="realisation">
-            <h2><i class="fas fa-check-double"></i> Étape 5 — Activation du site et tests</h2>
+            <h2><i class="fas fa-check-double"></i> Étape 5 · Activation du site et tests</h2>
             <ul>
                 <li>Activation du site : <code>a2ensite mon-site.conf</code></li>
                 <li>Test de la syntaxe : <code>apache2ctl configtest</code> → <strong>Syntax OK</strong></li>

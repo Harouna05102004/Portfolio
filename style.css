@@ -2012,22 +2012,31 @@ body {
 /* Bascule la palette en clair via les variables : toutes les pages passent au blanc.
    La navbar et le hero de l'accueil restent sombres pour garder l'identité visuelle. */
 :root {
-    --bg-primary: #f5f8fc;
+    --bg-primary: #e9edf4;
     --bg-secondary: #ffffff;
-    --bg-tertiary: #eef3fa;
+    --bg-tertiary: #eef2f8;
     --text-primary: #0f172a;
     --text-secondary: #334155;
-    --text-dim: #64748b;
+    --text-dim: #5b6676;
     --glass-bg: #ffffff;
-    --glass-border: #e4e9f2;
-    --card-border: #e4e9f2;
-    --shadow-sm: 0 2px 8px rgba(2,6,23,0.05);
-    --shadow: 0 10px 30px rgba(2,6,23,0.07);
-    --shadow-lg: 0 20px 45px rgba(2,6,23,0.10);
-    --shadow-accent: 0 15px 40px rgba(0,212,255,0.18);
+    --glass-border: #dce3ee;
+    --card-border: #e2e8f2;
+    --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+    --shadow: 0 10px 30px rgba(15,23,42,0.08);
+    --shadow-lg: 0 22px 48px rgba(15,23,42,0.12);
+    --shadow-accent: 0 18px 44px rgba(0,130,190,0.16);
 }
 
-body { background: var(--bg-primary) !important; color: var(--text-primary); }
+/* Fond clair “designé” : base gris doux + halos de marque (cyan / violet) très discrets.
+   Les cartes blanches ressortent, le blanc n'est plus plat. */
+body {
+    background:
+        radial-gradient(1000px 520px at 88% -5%, rgba(0,212,255,0.07), transparent 58%),
+        radial-gradient(900px 560px at -5% 108%, rgba(157,80,187,0.06), transparent 55%),
+        linear-gradient(180deg, #eef2f8 0%, #e6ebf3 100%) !important;
+    background-attachment: fixed;
+    color: var(--text-primary);
+}
 
 /* Fond clair opaque : les particules sombres ne sont plus pertinentes */
 canvas#bg-canvas { display: none !important; }
@@ -2080,7 +2089,7 @@ canvas#bg-canvas { display: none !important; }
 
 /* Transition douce sombre -> clair sous le hero de l'accueil */
 .about-section {
-    background: linear-gradient(to bottom, #020617 0, #060d1c 40px, #f5f8fc 120px) !important;
+    background: linear-gradient(to bottom, #020617 0, #060d1c 40px, rgba(233,237,244,0) 160px) !important;
 }
 /* --- Hero accueil : cartes en verre sombre, cohérentes sur fond sombre --- */
 .hero-section .glass-card { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.12) !important; box-shadow: none !important; }
@@ -2093,3 +2102,6 @@ canvas#bg-canvas { display: none !important; }
 .hero-section .glass-card .tags span,
 .hero-section .glass-card li { color: #cbd5e1; }
 .hero-section .badge-accent { background: rgba(255,255,255,0.05); }
+
+/* Sections de l'accueil transparentes : le fond doux ambiant ressort, les cartes blanches ressortent */
+.recent-projects, .contact-section { background: transparent !important; }
