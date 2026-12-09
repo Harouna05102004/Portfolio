@@ -2105,3 +2105,8 @@ canvas#bg-canvas { display: none !important; }
 
 /* Sections de l'accueil transparentes : le fond doux ambiant ressort, les cartes blanches ressortent */
 .recent-projects, .contact-section { background: transparent !important; }
+
+/* Accueil · "À propos" réduit à l'intro : on centre le texte dans une colonne lisible */
+#about .about-content { display: block; }
+#about .about-text { max-width: 860px; margin: 0 auto; }
+#about .about-text .lead { font-size: 1.25rem; }
