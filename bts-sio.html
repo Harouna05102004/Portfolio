@@ -401,6 +401,14 @@
             box-shadow: 0 30px 80px rgba(0,0,0,.5);
         }
         .zoom-overlay.show .zoomed-card { transform: scale(1); }
+        .zoom-overlay .zoomed-img {
+            width: min(380px, 82%); background: #fff; padding: 34px;
+            border-radius: 18px; cursor: default;
+            transform: scale(.88); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+        }
+        .zoom-overlay.show .zoomed-img { transform: scale(1); }
+        #tab-entreprise .stage-logo img { cursor: zoom-in; }
     </style>
 </head>
 <body>
@@ -1028,6 +1036,22 @@
                     var clone = card.cloneNode(true);
                     clone.classList.add('zoomed-card');
                     overlay.appendChild(clone);
+                    document.body.appendChild(overlay);
+                    document.body.style.overflow = 'hidden';
+                    requestAnimationFrame(function () { overlay.classList.add('show'); });
+                    overlay.addEventListener('click', closeZoom);
+                });
+            });
+            document.querySelectorAll('#tab-entreprise .stage-logo img').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    if (overlay) return;
+                    overlay = document.createElement('div');
+                    overlay.className = 'zoom-overlay';
+                    var c = document.createElement('img');
+                    c.src = img.getAttribute('src');
+                    c.alt = img.getAttribute('alt') || '';
+                    c.className = 'zoomed-img';
+                    overlay.appendChild(c);
                     document.body.appendChild(overlay);
                     document.body.style.overflow = 'hidden';
                     requestAnimationFrame(function () { overlay.classList.add('show'); });

@@ -2112,17 +2112,17 @@ canvas#bg-canvas { display: none !important; }
 .efrei-vertical {
     position: absolute;
     top: 50%;
-    width: 165px;
-    opacity: 0.8;
+    width: 215px;
+    opacity: 0.85;
     pointer-events: none;
     z-index: 0;
 }
-.efrei-vertical.left  { left: 6px;  transform: translateY(-50%) rotate(-90deg); }
-.efrei-vertical.right { right: 6px; transform: translateY(-50%) rotate(90deg); }
-@media (max-width: 1360px) { .efrei-vertical { display: none; } }
+.efrei-vertical.left  { left: 0;  transform: translateY(-50%) rotate(-90deg); }
+.efrei-vertical.right { right: 0; transform: translateY(-50%) rotate(90deg); }
+@media (max-width: 1366px) { .efrei-vertical { display: none; } }
 
 /* Projets réalisés (BTS SIO 1ère année) : 2 colonnes côte à côte */
-#tab-an1 .grid-container { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+#tab-an1 .grid-container { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; align-items: start; }
 #tab-an1 .project-detailed { padding: 22px !important; }
 #tab-an1 .project-detailed h3 { font-size: 1.3rem !important; }
 #tab-an1 .project-detailed .project-header p { font-size: 0.82rem !important; }
