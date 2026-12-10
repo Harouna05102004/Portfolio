@@ -401,6 +401,10 @@
             box-shadow: 0 30px 80px rgba(0,0,0,.5);
         }
         .zoom-overlay.show .zoomed-card { transform: scale(1); }
+        /* Transition fluide au changement d'onglet */
+        .tab-content.active { animation: tabFade .38s cubic-bezier(.2,.8,.2,1); }
+        @keyframes tabFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .year-tab { transition: all .25s ease; }
         .zoom-overlay .zoomed-img {
             width: min(380px, 82%); background: #fff; padding: 34px;
             border-radius: 18px; cursor: default;
@@ -555,7 +559,7 @@
                         </div>
                     </div>
                     <p style="color:#94a3b8;line-height:1.7;margin:20px 0;">
-                        Conception et développement d'un site web dynamique de réservation de restaurants en HTML, CSS et PHP avec base de données MySQL. Hébergement sur machine virtuelle Ubuntu avec configuration réseau avancée, routage, serveur FTP de sauvegarde et gestion de versions avec Git.
+                        Site web dynamique de réservation de restaurants (HTML, CSS, PHP, MySQL), hébergé sur VM Ubuntu avec serveur FTP et gestion de versions Git.
                     </p>
                     <div style="display:flex;gap:8px;margin-top:25px;flex-wrap:wrap;">
                         <span class="tech-badge cyan"><i class="fab fa-html5"></i> HTML/CSS</span>
