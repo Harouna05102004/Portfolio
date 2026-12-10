@@ -352,11 +352,11 @@
         .stage-info h2 {
             font-size: 1.5rem;
             margin: 0 0 12px;
-            color: white;
+            color: #0f172a;
         }
         .stage-info p {
             margin: 6px 0;
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.95rem;
             display: flex;
             align-items: center;
@@ -383,6 +383,24 @@
         #tab-an1 .project-detailed p { color:#475569 !important; }
         #tab-an1 .project-detailed .project-features h4 { color:#0f172a !important; }
         #tab-an1 .project-detailed .project-features ul { color:#475569 !important; }
+            /* ===== Effet zoom au clic sur une carte "Projets réalisés" ===== */
+        #tab-an1 .project-detailed { cursor: zoom-in; }
+        .zoom-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 30px; cursor: zoom-out;
+            opacity: 0; transition: opacity .25s ease;
+        }
+        .zoom-overlay.show { opacity: 1; }
+        .zoom-overlay .zoomed-card {
+            width: min(620px, 100%); max-height: 85vh; overflow: auto;
+            margin: 0 !important; cursor: default;
+            transform: scale(.88); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+        }
+        .zoom-overlay.show .zoomed-card { transform: scale(1); }
     </style>
 </head>
 <body>
@@ -425,6 +443,20 @@
 
     <!-- ===== 1ERE ANNEE ===== -->
     <div class="tab-content active" id="tab-an1">
+
+        <!-- Bannière 1ère année -->
+        <div style="max-width:1200px;margin:0 auto 30px;padding:0 30px;">
+            <div class="stage-banner" style="border-color:rgba(157,80,187,0.35);">
+                <div class="stage-logo" style="background:linear-gradient(135deg,var(--accent-purple),var(--accent-cyan));">
+                    <i class="fas fa-graduation-cap" style="color:#fff;font-size:2.4rem;"></i>
+                </div>
+                <div class="stage-info">
+                    <h2>1ère année · BTS SIO SISR</h2>
+                    <p><i class="fas fa-layer-group"></i> Fondamentaux : administration systèmes, réseau, support et gestion de parc</p>
+                    <p><i class="fas fa-folder-open"></i> Compétences du référentiel validées par mes projets et TP de 1ère année</p>
+                </div>
+            </div>
+        </div>
 
         <!-- Légende -->
         <div class="legend">
@@ -692,6 +724,16 @@
                 <div class="title-comp">Mettre à disposition un service informatique</div>
                 <div class="desc">Hébergement web sécurisé (Apache, VirtualHost, HTTPS) et services VoIP / cloud (Asterisk, Nextcloud) sous Debian 12.</div>
                 <div class="detail-link"><span>Voir le TP Apache / HTTPS</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="clean-elephant.html" class="comp-ref-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="code">Web</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Développer la présence en ligne de l'organisation</div>
+                <div class="desc">Création du site vitrine de Clean Elephant, une vraie entreprise de nettoyage de vitres : présentation de l'activité, des services et des contacts en ligne.</div>
+                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
             </a>
 
             <a href="clean-elephant.html" class="comp-ref-card">
@@ -967,6 +1009,33 @@
             btn.classList.add('active');
             document.getElementById('tab-' + year).classList.add('active');
         }
+
+        // Effet zoom au clic sur les cartes "Projets réalisés" (clic sur le fond = dézoom)
+        (function () {
+            var overlay = null;
+            function closeZoom() {
+                if (!overlay) return;
+                var ref = overlay; overlay = null;
+                ref.classList.remove('show');
+                setTimeout(function () { ref.remove(); }, 260);
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('#tab-an1 .project-detailed').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    if (overlay) return;
+                    overlay = document.createElement('div');
+                    overlay.className = 'zoom-overlay';
+                    var clone = card.cloneNode(true);
+                    clone.classList.add('zoomed-card');
+                    overlay.appendChild(clone);
+                    document.body.appendChild(overlay);
+                    document.body.style.overflow = 'hidden';
+                    requestAnimationFrame(function () { overlay.classList.add('show'); });
+                    overlay.addEventListener('click', closeZoom);
+                });
+            });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+        })();
     </script>
 </body>
 </html>
