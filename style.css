@@ -2122,8 +2122,14 @@ canvas#bg-canvas { display: none !important; }
 @media (max-width: 1360px) { .efrei-vertical { display: none; } }
 
 /* Projets réalisés (BTS SIO 1ère année) : 2 colonnes côte à côte */
-#tab-an1 .grid-container { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 820px) { #tab-an1 .grid-container { grid-template-columns: 1fr; } }
+#tab-an1 .grid-container { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+#tab-an1 .project-detailed { padding: 22px !important; }
+#tab-an1 .project-detailed h3 { font-size: 1.3rem !important; }
+#tab-an1 .project-detailed .project-header p { font-size: 0.82rem !important; }
+#tab-an1 .project-icon-large { width: 50px !important; height: 50px !important; font-size: 1.3rem !important; border-radius: 12px !important; }
+#tab-an1 .project-detailed > p { margin: 12px 0 14px !important; font-size: 0.9rem !important; line-height: 1.6 !important; }
+#tab-an1 .project-detailed .tech-badge { font-size: 0.72rem !important; padding: 5px 10px !important; }
+@media (max-width: 720px) { #tab-an1 .grid-container { grid-template-columns: 1fr; } }
 
 /* Hero : boutons secondaires + liens sociaux en sombre (fini le blanc qui fait tache) */
 .hero-section .btn-secondary { background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.22) !important; color: #ffffff !important; }
