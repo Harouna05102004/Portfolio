@@ -423,6 +423,29 @@
         }
         body { background: transparent !important; }
         #lab-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        /* ===== Fenêtre détail compétence (Entreprise / École) ===== */
+        .comp-clickable { cursor: pointer; }
+        .comp-clickable .detail-link { color: var(--accent-cyan); }
+        .comp-modal { position: fixed; inset: 0; z-index: 10001; display: none; align-items: flex-start; justify-content: center; padding: 48px 20px; background: rgba(2,6,23,0.6); backdrop-filter: blur(5px); overflow-y: auto; }
+        .comp-modal.show { display: flex; }
+        .comp-modal-box { background: #ffffff; border-radius: 20px; max-width: 1000px; width: 100%; padding: 40px; box-shadow: 0 30px 80px rgba(0,0,0,.4); position: relative; animation: cmIn .3s ease; }
+        @keyframes cmIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: none; } }
+        .comp-modal-close { position: absolute; top: 16px; right: 20px; background: none; border: 0; font-size: 2rem; color: #94a3b8; cursor: pointer; line-height: 1; }
+        .comp-modal .cm-eyebrow { color: var(--accent-cyan); font-size: 0.78rem; letter-spacing: 2px; font-weight: 700; }
+        .comp-modal h2 { color: #0f172a; font-size: 1.7rem; margin: 6px 0 26px; }
+        .comp-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .cm-col { border: 1px solid #e2e8f2; border-radius: 14px; padding: 24px; background: #f8fafc; }
+        .cm-col.ent { border-color: rgba(0,212,255,0.45); }
+        .cm-col.eco { border-color: rgba(157,80,187,0.45); }
+        .cm-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+        .cm-badge.ent { color: #0891b2; border: 1px solid #0891b2; }
+        .cm-badge.eco { color: #7c3aed; border: 1px solid #7c3aed; }
+        .cm-col h3 { color: #0f172a; font-size: 1.1rem; margin: 0 0 12px; }
+        .cm-col ul { list-style: none; padding: 0; margin: 0; }
+        .cm-col li { color: #475569; padding: 7px 0 7px 22px; position: relative; font-size: 0.92rem; line-height: 1.5; }
+        .cm-col li::before { content: '\2192'; position: absolute; left: 0; color: var(--accent-cyan); font-weight: 700; }
+        .comp-modal-doc { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f2; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        @media (max-width: 700px) { .comp-modal-grid { grid-template-columns: 1fr; } .comp-modal-box { padding: 26px; } }
     </style>
 </head>
 <body>
@@ -437,6 +460,7 @@
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="index.html#about">À propos</a></li>
                 <li><a href="index.html#competences">Compétences</a></li>
+                <li><a href="clean-elephant.html">Lab</a></li>
                 
                 <li><a href="bts-sio.html" class="active">BTS SIO</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
@@ -458,14 +482,8 @@
             <button class="year-tab" onclick="switchTab('an2', this)">
                 <i class="fas fa-rocket"></i> 2ème Année
             </button>
-            <button class="year-tab" onclick="switchTab('entreprise', this)">
-                <i class="fas fa-briefcase"></i> Entreprise
-            </button>
             <button class="year-tab" onclick="switchTab('veille', this)">
                 <i class="fas fa-rss"></i> Veille techno
-            </button>
-            <button class="year-tab" onclick="switchTab('lab', this)">
-                <i class="fas fa-server"></i> Lab
             </button>
         </div>
     </div>
@@ -495,65 +513,65 @@
 
         <div class="comp-grid">
 
-            <a href="glpi-patrimoine.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C1')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C1</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Recensement et identification des ressources numériques</div>
                 <div class="desc">Inventaire du parc informatique via GLPI Agent. Remontée automatique des informations matérielles et logicielles.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="projet-trello.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C7')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C7</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Collecte, suivi et orientation des demandes</div>
                 <div class="desc">Gestion des tickets et suivi des demandes via GLPI. Organisation en méthode Agile avec tableau Kanban Trello.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="glpi-azure.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C11')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C11</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Déploiement d'un service</div>
                 <div class="desc">Déploiement de GLPI sur Azure (cloud) et VirtualBox (local) avec stack LAMP complète sur Debian.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="admin-ad.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C14')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C14</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Gestion des identités et des accès</div>
                 <div class="desc">Mise en place d'Active Directory, GPO, profils itinérants et contrôle des accès sur Windows Server 2019.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="reseau-vlan.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C17')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C17</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Conception et déploiement d'une infrastructure réseau</div>
                 <div class="desc">Architecture réseau segmentée avec VLANs, routage inter-VLAN, DHCP/DNS Cisco et Wi-Fi sécurisé WPA2/WPA3.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="admin-sauvegarde.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('C++')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C++</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Continuité d'activité et sauvegarde</div>
                 <div class="desc">Stratégie de sauvegarde planifiée, Shadow Copies et tests de restauration complète suite à incident simulé.</div>
-                <div class="detail-link"><span>Voir la réalisation</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
         </div>
 
@@ -695,105 +713,105 @@
 
         <div class="comp-grid">
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Réseau')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Réseau</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Concevoir une solution d'infrastructure réseau</div>
                 <div class="desc">Architecture du SI Clean Elephant : deux réseaux (vmbr0 / vmbr1), pare-feu OPNsense, plan d'adressage et schéma documenté.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Déploiement')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Déploiement</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Installer, tester et déployer une infrastructure</div>
                 <div class="desc">Déploiement des serveurs en machines virtuelles et conteneurs LXC sous Proxmox VE, mise en service et tests de fonctionnement.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Supervision')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Supervision</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Exploiter, dépanner et superviser les services</div>
                 <div class="desc">Supervision avec Checkmk (agents chiffrés TLS) : disponibilité des serveurs et services, alertes en cas de problème.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Parc')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Parc</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Gérer le patrimoine informatique</div>
                 <div class="desc">Inventaire du parc et gestion ITIL avec GLPI, relié à l'annuaire Active Directory en LDAP.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Support')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Support</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Répondre aux incidents et aux demandes (ITIL)</div>
                 <div class="desc">Gestion des tickets, demandes et incidents via GLPI : catégorisation, priorité et suivi (principes ITIL).</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="tp-apache-https.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Services')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Services</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Mettre à disposition un service informatique</div>
                 <div class="desc">Hébergement web sécurisé (Apache, VirtualHost, HTTPS) et services VoIP / cloud (Asterisk, Nextcloud) sous Debian 12.</div>
-                <div class="detail-link"><span>Voir le TP Apache / HTTPS</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Web')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Web</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Développer la présence en ligne de l'organisation</div>
                 <div class="desc">Création du site vitrine de Clean Elephant, une vraie entreprise de nettoyage de vitres : présentation de l'activité, des services et des contacts en ligne.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Sécurité')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Sécurité</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Sécuriser les équipements et les usages</div>
                 <div class="desc">Pare-feu OPNsense (tout bloqué sauf nécessaire), bastion SSH (jumphost) et accès distant unique par VPN WireGuard.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Cyber')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Cyber</span>
                     <span class="status-pill status-progress">⟳ En cours</span>
                 </div>
                 <div class="title-comp">Garantir disponibilité, intégrité et confidentialité</div>
                 <div class="desc">Chiffrement des flux (TLS), défense en profondeur, stratégie de sauvegarde avec restauration testée et respect du RGPD.</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
-            <a href="clean-elephant.html" class="comp-ref-card">
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Projet')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">Projet</span>
                     <span class="status-pill status-done">✓ Acquis</span>
                 </div>
                 <div class="title-comp">Travailler en mode projet</div>
                 <div class="desc">Projet mené en binôme : planning, jalons, répartition des tâches et documentation (gestion de projet).</div>
-                <div class="detail-link"><span>Projet Clean Elephant</span><i class="fas fa-arrow-right"></i></div>
-            </a>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
 
             <div class="comp-ref-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
@@ -806,192 +824,6 @@
             </div>
 
         </div>
-    </div>
-
-    <!-- ===== ENTREPRISE (STAGE) ===== -->
-    <div class="tab-content" id="tab-entreprise">
-
-        <!-- Bandeau Stage 1ère année -->
-        <div style="max-width:1200px;margin:0 auto 24px;padding:0 30px;">
-            <div class="stage-banner">
-                <div class="stage-logo">
-                    <img src="images/logo-dsden.png" alt="DSDEN 95" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;stage-logo-fallback&quot;><i class=&quot;fas fa-building&quot;></i></div>')">
-                </div>
-                <div class="stage-info">
-                    <h2>Stage de 1ère année · EMIP 95</h2>
-                    <p><i class="fas fa-map-marker-alt"></i> Cergy · DRASI, Académie de Versailles · Service Opérations de Proximité</p>
-                    <p><i class="fas fa-calendar-alt"></i> Mai - juin 2026</p>
-                    <p><i class="fas fa-user-tie"></i> Tuteur : Guillaume Borgne</p>
-                    <p style="color:#94a3b8;margin-top:10px;font-size:0.9rem;">Découverte du service, support et assistance aux utilisateurs, gestion de parc, masterisation et maintenance matérielle.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="legend">
-            <span><span class="status-pill status-done">✓ Acquis</span> Compétence mise en pratique en entreprise</span>
-        </div>
-
-        <div class="comp-grid">
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C7</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Collecte, suivi et orientation des demandes</div>
-                <div class="desc">Traitement de tickets via EasyVista et CARINA, assistance aux utilisateurs, résolution d'incidents N1/N2 et suivi des demandes.</div>
-                <div class="detail-link"><span>Support & Ticketing</span><i class="fas fa-headset"></i></div>
-            </div>
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C1</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Gestion du parc et des ressources</div>
-                <div class="desc">Réception d'un lot de 200 PC Lenovo ThinkPad, inventaire via OZV, déploiement de 22 écrans, attribution de postes et suivi du matériel.</div>
-                <div class="detail-link"><span>Gestion de parc</span><i class="fas fa-boxes"></i></div>
-            </div>
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C11</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Masterisation et déploiement</div>
-                <div class="desc">Masterisation de postes via PXE, création de comptes Active Directory, préparation de postes pour nouveaux arrivants et installation de logiciels.</div>
-                <div class="detail-link"><span>Déploiement</span><i class="fas fa-clone"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:var(--accent-orange);">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C14</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Maintenance matérielle et diagnostic</div>
-                <div class="desc">Démontage/remontage de PC, diagnostic matériel, récupération de composants (RAM, SSD), vérification de câbles et adaptateurs.</div>
-                <div class="detail-link"><span>Hardware</span><i class="fas fa-tools"></i></div>
-            </div>
-
-        </div>
-
-        <!-- Bandeau Stage 2ème année -->
-        <div style="max-width:1200px;margin:48px auto 24px;padding:0 30px;">
-            <div class="stage-banner" style="border-color:rgba(0,212,255,0.3);">
-                <div class="stage-logo">
-                    <img src="images/logo-dsden.png" alt="DSDEN 95" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;stage-logo-fallback&quot;><i class=&quot;fas fa-building&quot;></i></div>')">
-                </div>
-                <div class="stage-info">
-                    <h2>Stage de 2ème année · EMIP 95</h2>
-                    <p><i class="fas fa-map-marker-alt"></i> Cergy · DRASI, Académie de Versailles · Service Opérations de Proximité</p>
-                    <p><i class="fas fa-calendar-alt"></i> Novembre - décembre 2026</p>
-                    <p><i class="fas fa-user-tie"></i> Tuteur : Guillaume Borgne</p>
-                    <p style="color:#94a3b8;margin-top:10px;font-size:0.9rem;">Missions plus techniques : infrastructure réseau, virtualisation Proxmox, supervision CheckMK, maquettes Cisco et interventions sur site.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="comp-grid">
-
-            <div class="comp-ref-card" style="border-left-color:#0078d4;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C17</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Réinstallation complète d'une baie réseau</div>
-                <div class="desc">Dépose et réinstallation d'une baie (switch HP PoE, routeur, brassage), mise en place d'un code couleur et tests de connectivité RJ45 / Wi-Fi.</div>
-                <div class="detail-link"><span>Infrastructure réseau</span><i class="fas fa-network-wired"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:#10b981;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C++</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Virtualisation avec Proxmox</div>
-                <div class="desc">Installation d'un serveur Proxmox VE (Dell PowerEdge R340) de test pour un lycée : adressage statique, ponts réseau et machines virtuelles.</div>
-                <div class="detail-link"><span>Virtualisation</span><i class="fas fa-server"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:var(--accent-purple);">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C12</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Supervision avec CheckMK</div>
-                <div class="desc">Découverte de CheckMK : installation, configuration d'un agent sur hôte distant et analyse des remontées (CPU, RAM, services, disponibilité).</div>
-                <div class="detail-link"><span>Supervision</span><i class="fas fa-chart-line"></i></div>
-            </div>
-
-            <div class="comp-ref-card" style="border-left-color:#ef4444;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C8</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Interventions sur site</div>
-                <div class="desc">Installation de PC enseignants, migration de messagerie POP vers IMAP, dépannage d'une caméra de visioconférence AVer et tests Wi-Fi sur le terrain.</div>
-                <div class="detail-link"><span>Terrain</span><i class="fas fa-truck"></i></div>
-            </div>
-
-            <div class="comp-ref-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">Réseau</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Maquettes réseau (Cisco Packet Tracer)</div>
-                <div class="desc">Conception de maquettes réseau sous Cisco Packet Tracer pour préparer et tester des configurations avant intervention.</div>
-                <div class="detail-link"><span>Réseau</span><i class="fas fa-project-diagram"></i></div>
-            </div>
-
-        </div>
-
-        <!-- Rapport de stage -->
-        <div style="max-width:1200px;margin:40px auto 0;padding:0 30px;">
-            <div class="pdf-card" style="border-color:rgba(157,80,187,0.3);">
-                <div class="pdf-card-left">
-                    <div class="pdf-icon" style="background:linear-gradient(135deg,var(--accent-purple),#c77dff);">
-                        <i class="fas fa-file-alt" style="color:white;"></i>
-                    </div>
-                    <div class="pdf-info">
-                        <h3>Rapport de stage complet</h3>
-                        <p>EMIP 95 · DSDEN du Val-d'Oise · missions détaillées et réalisations<br>
-                        <span style="color:#64748b;font-size:0.8rem;">rapport-de-stage.pdf</span></p>
-                    </div>
-                </div>
-                <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                    <button class="btn-preview js-pdf-preview" data-pdf="rapport-de-stage.pdf" data-title="Rapport de stage · DSDEN 95">
-                        <i class="fas fa-eye"></i> Prévisualiser
-                    </button>
-                    <a href="rapport-de-stage.pdf" download class="btn-download">
-                        <i class="fas fa-download"></i>
-                        Télécharger le rapport
-                    </a>
-                </div>
-            </div>
-
-            <div class="pdf-card" style="border-color:rgba(0,212,255,0.3);margin-top:16px;">
-                <div class="pdf-card-left">
-                    <div class="pdf-icon" style="background:linear-gradient(135deg,#00d4ff,#9d50bb);">
-                        <i class="fas fa-server" style="color:white;"></i>
-                    </div>
-                    <div class="pdf-info">
-                        <h3>Rapport technique : installation Proxmox</h3>
-                        <p>Mission de stage : installation d'un serveur Proxmox (Dell PowerEdge R340) pour un lycée<br>
-                        <span style="color:#64748b;font-size:0.8rem;">rapport-proxmox.pdf</span></p>
-                    </div>
-                </div>
-                <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                    <button class="btn-preview js-pdf-preview" data-pdf="rapport-proxmox.pdf" data-title="Rapport technique Proxmox · DSDEN 95">
-                        <i class="fas fa-eye"></i> Prévisualiser
-                    </button>
-                    <a href="rapport-proxmox.pdf" download class="btn-download">
-                        <i class="fas fa-download"></i>
-                        Télécharger le rapport
-                    </a>
-                </div>
-            </div>
-        </div>
-
     </div>
 
     <!-- ===== VEILLE TECHNOLOGIQUE ===== -->
@@ -1050,39 +882,6 @@
         </div>
     </div>
 
-    <!-- ===== LAB (homelab / datacenter) ===== -->
-    <div class="tab-content" id="tab-lab">
-        <div style="max-width:1200px;margin:0 auto 30px;padding:0 30px;">
-            <div class="stage-banner" style="border-color:rgba(0,212,255,0.35);">
-                <div class="stage-logo" style="background:linear-gradient(135deg,#00d4ff,#9d50bb);">
-                    <i class="fas fa-server" style="color:#fff;font-size:2.2rem;"></i>
-                </div>
-                <div class="stage-info">
-                    <h2>Lab &middot; Homelab &amp; Datacenter</h2>
-                    <p><i class="fas fa-microchip"></i> Mon infrastructure personnelle mont&eacute;e sur un mini PC sous Proxmox VE</p>
-                    <p><i class="fas fa-network-wired"></i> Un vrai syst&egrave;me d&apos;information d&apos;entreprise, de A &agrave; Z</p>
-                </div>
-            </div>
-        </div>
-
-        <div style="max-width:1200px;margin:0 auto 10px;padding:0 30px;">
-            <a href="clean-elephant.html" class="comp-ref-card" style="display:block;border-left-color:var(--accent-cyan);">
-                <div class="title-comp" style="font-size:1.35rem;"><i class="fas fa-warehouse" style="color:var(--accent-cyan);"></i> Clean Elephant &middot; Homelab Proxmox</div>
-                <div class="desc">Serveur physique (mini PC, 16 Go de RAM, Proxmox VE) h&eacute;bergeant un SI complet : Active Directory, GLPI, CheckMK, pare-feu OPNsense, VPN WireGuard, bastion SSH et serveur web, segment&eacute; en r&eacute;seau isol&eacute;. Projet E5 r&eacute;alis&eacute; pour une vraie entreprise de nettoyage de vitres.</div>
-                <div class="detail-link"><span>Voir le projet en d&eacute;tail</span><i class="fas fa-arrow-right"></i></div>
-            </a>
-        </div>
-
-        <div class="comp-grid" style="margin-top:4px;">
-            <div class="comp-ref-card"><div class="title-comp">Proxmox VE</div><div class="desc">Virtualisation : machines virtuelles (Windows, OPNsense) et conteneurs LXC pour les services Linux.</div></div>
-            <div class="comp-ref-card"><div class="title-comp">Active Directory</div><div class="desc">Domaine cleanelephant.local : unit&eacute;s d&apos;organisation, groupes, GPO et gestion des acc&egrave;s.</div></div>
-            <div class="comp-ref-card"><div class="title-comp">GLPI</div><div class="desc">Gestion de parc et tickets (ITIL), inventaire automatique du mat&eacute;riel.</div></div>
-            <div class="comp-ref-card"><div class="title-comp">CheckMK</div><div class="desc">Supervision des services et des h&ocirc;tes avec des agents chiffr&eacute;s en TLS.</div></div>
-            <div class="comp-ref-card"><div class="title-comp">OPNsense + WireGuard</div><div class="desc">Pare-feu entre les r&eacute;seaux et VPN comme seul acc&egrave;s distant, chiffr&eacute; de bout en bout.</div></div>
-            <div class="comp-ref-card"><div class="title-comp">Bastion SSH</div><div class="desc">Point d&apos;entr&eacute;e unique (jumphost) vers les serveurs, une seule porte SSH ouverte.</div></div>
-        </div>
-    </div>
-
     <!-- ===== SECTION PDF ===== -->
     <div class="pdf-section">
         <div class="pdf-card">
@@ -1105,6 +904,75 @@
                     Télécharger le PDF
                 </a>
             </div>
+        </div>
+        <!-- Rapport de stage -->
+        <div style="max-width:1200px;margin:40px auto 0;padding:0 30px;">
+            <div class="pdf-card" style="border-color:rgba(157,80,187,0.3);">
+                <div class="pdf-card-left">
+                    <div class="pdf-icon" style="background:linear-gradient(135deg,var(--accent-purple),#c77dff);">
+                        <i class="fas fa-file-alt" style="color:white;"></i>
+                    </div>
+                    <div class="pdf-info">
+                        <h3>Rapport de stage complet</h3>
+                        <p>EMIP 95 · DSDEN du Val-d'Oise · missions détaillées et réalisations<br>
+                        <span style="color:#64748b;font-size:0.8rem;">rapport-de-stage.pdf</span></p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button class="btn-preview js-pdf-preview" data-pdf="rapport-de-stage.pdf" data-title="Rapport de stage · DSDEN 95">
+                        <i class="fas fa-eye"></i> Prévisualiser
+                    </button>
+                    <a href="rapport-de-stage.pdf" download class="btn-download">
+                        <i class="fas fa-download"></i>
+                        Télécharger le rapport
+                    </a>
+                </div>
+            </div>
+
+            <div class="pdf-card" style="border-color:rgba(0,212,255,0.3);margin-top:16px;">
+                <div class="pdf-card-left">
+                    <div class="pdf-icon" style="background:linear-gradient(135deg,#00d4ff,#9d50bb);">
+                        <i class="fas fa-server" style="color:white;"></i>
+                    </div>
+                    <div class="pdf-info">
+                        <h3>Rapport technique : installation Proxmox</h3>
+                        <p>Mission de stage : installation d'un serveur Proxmox (Dell PowerEdge R340) pour un lycée<br>
+                        <span style="color:#64748b;font-size:0.8rem;">rapport-proxmox.pdf</span></p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button class="btn-preview js-pdf-preview" data-pdf="rapport-proxmox.pdf" data-title="Rapport technique Proxmox · DSDEN 95">
+                        <i class="fas fa-eye"></i> Prévisualiser
+                    </button>
+                    <a href="rapport-proxmox.pdf" download class="btn-download">
+                        <i class="fas fa-download"></i>
+                        Télécharger le rapport
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fenêtre détail compétence -->
+    <div class="comp-modal" id="comp-modal">
+        <div class="comp-modal-box">
+            <button class="comp-modal-close" onclick="closeComp()" aria-label="Fermer">&times;</button>
+            <div class="cm-eyebrow" id="cm-eyebrow">RÉFÉRENTIEL BTS SIO</div>
+            <h2 id="cm-title"></h2>
+            <div class="comp-modal-grid">
+                <div class="cm-col ent">
+                    <span class="cm-badge ent">ENTREPRISE</span>
+                    <h3 id="cm-ent-h"></h3>
+                    <ul id="cm-ent-list"></ul>
+                </div>
+                <div class="cm-col eco">
+                    <span class="cm-badge eco">ÉCOLE</span>
+                    <h3 id="cm-eco-h"></h3>
+                    <ul id="cm-eco-list"></ul>
+                </div>
+            </div>
+            <div class="comp-modal-doc" id="cm-doc"></div>
         </div>
     </div>
 
@@ -1209,6 +1077,25 @@
             }
             draw();
         })();
+
+        // ===== Détail compétence : Entreprise / École =====
+        var compData = {"C1": {"title": "Gérer le patrimoine informatique", "doc": "glpi-patrimoine.html", "ent": {"h": "Gestion du parc en entreprise", "p": ["Réception et inventaire d'un lot de 200 PC Lenovo ThinkPad (outil OZV)", "Déploiement de 22 écrans et attribution des postes", "Suivi du matériel et des affectations"]}, "eco": {"h": "Inventaire GLPI (projet école)", "p": ["Inventaire automatique du parc via GLPI Agent", "Remontée des informations matérielles et logicielles", "Gestion du cycle de vie des équipements"]}}, "C7": {"title": "Collecte, suivi et orientation des demandes", "doc": "projet-trello.html", "ent": {"h": "Support N1/N2 en entreprise", "p": ["Traitement de tickets via EasyVista et CARINA", "Assistance aux utilisateurs, résolution d'incidents", "Suivi et orientation des demandes"]}, "eco": {"h": "Helpdesk GLPI (projet école)", "p": ["Gestion des tickets et demandes via GLPI", "Organisation en méthode Agile (Trello)", "Catégorisation, priorisation et suivi"]}}, "C11": {"title": "Déployer un service", "doc": "glpi-azure.html", "ent": {"h": "Masterisation en entreprise", "p": ["Masterisation de postes via PXE", "Création de comptes Active Directory", "Préparation des postes pour les nouveaux arrivants"]}, "eco": {"h": "Déploiement GLPI (projet école)", "p": ["Installation de GLPI sur Azure (cloud) et VirtualBox (local)", "Stack LAMP complète sous Debian", "Mise en service et configuration"]}}, "C14": {"title": "Gérer les identités, les accès et le matériel", "doc": "admin-ad.html", "ent": {"h": "Maintenance matérielle en entreprise", "p": ["Démontage / remontage de PC, diagnostic matériel", "Récupération de composants (RAM, SSD)", "Vérification des câbles et des adaptateurs"]}, "eco": {"h": "Active Directory (projet école)", "p": ["Mise en place d'Active Directory et des GPO", "Profils itinérants et contrôle des accès", "Gestion des utilisateurs sur Windows Server"]}}, "C17": {"title": "Concevoir et déployer une infrastructure réseau", "doc": "reseau-vlan.html", "ent": {"h": "Baie réseau en entreprise", "p": ["Dépose et réinstallation complète d'une baie (switch HP PoE, routeur, brassage)", "Mise en place d'un code couleur", "Tests de connectivité RJ45 / Wi-Fi"]}, "eco": {"h": "Réseau segmenté (projet école)", "p": ["Architecture avec VLANs et routage inter-VLAN", "Services DHCP / DNS sur Cisco", "Sécurisation du Wi-Fi (WPA2 / WPA3)"]}}, "C++": {"title": "Assurer la continuité et virtualiser", "doc": "admin-sauvegarde.html", "ent": {"h": "Virtualisation Proxmox en entreprise", "p": ["Installation d'un serveur Proxmox VE (Dell PowerEdge R340) pour un lycée", "Adressage statique et ponts réseau", "Création de machines virtuelles"]}, "eco": {"h": "Sauvegarde & restauration (projet école)", "p": ["Stratégie de sauvegarde planifiée", "Shadow Copies", "Tests de restauration complète après incident simulé"]}}, "Réseau": {"title": "Concevoir une solution d'infrastructure réseau", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Réinstallation d'une baie réseau (switch HP PoE, brassage)", "Maquettes réseau sous Cisco Packet Tracer"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Deux réseaux (vmbr0 / vmbr1) séparés par un pare-feu OPNsense", "Plan d'adressage et segmentation du SI"]}}, "Déploiement": {"title": "Installer, tester et déployer une infrastructure", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Installation d'un serveur Proxmox VE (Dell R340)", "Adressage statique et ponts réseau"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Serveurs en VM et conteneurs LXC sous Proxmox VE", "Mise en service des services du SI"]}}, "Supervision": {"title": "Exploiter, dépanner et superviser les services", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Découverte et installation de CheckMK", "Configuration d'un agent sur un hôte distant"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Supervision CheckMK (agents chiffrés TLS)", "Disponibilité des serveurs et des services"]}}, "Parc": {"title": "Gérer le patrimoine informatique", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Inventaire et gestion ITIL avec GLPI", "Relié à l'Active Directory en LDAP"]}}, "Support": {"title": "Répondre aux incidents et aux demandes (ITIL)", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Interventions sur site, migration de messagerie POP vers IMAP", "Dépannage d'une caméra de visioconférence AVer, tests Wi-Fi"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Tickets, demandes et incidents via GLPI", "Catégorisation, priorité et suivi"]}}, "Services": {"title": "Mettre à disposition un service informatique", "doc": "tp-apache-https.html", "ent": {"h": "En entreprise", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "TP Apache / HTTPS (projet école)", "p": ["Hébergement web sécurisé (Apache, VirtualHost, HTTPS)", "Services VoIP / cloud (Asterisk, Nextcloud)"]}}, "Web": {"title": "Développer la présence en ligne de l'organisation", "doc": "clean-elephant.html", "ent": {"h": "En entreprise", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Site vitrine pour une vraie entreprise de nettoyage de vitres", "Mise en valeur de l'activité et des services en ligne"]}}, "Sécurité": {"title": "Sécuriser les équipements et les usages", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Pare-feu OPNsense (tout bloqué sauf le nécessaire)", "Bastion SSH (jumphost) et accès distant unique par VPN"]}}, "Cyber": {"title": "Garantir disponibilité, intégrité et confidentialité", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Chiffrement des flux (TLS), défense en profondeur", "Stratégie de sauvegarde avec restauration testée"]}}, "Projet": {"title": "Travailler en mode projet", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Projet mené en binôme : planning, jalons, répartition des tâches", "Documentation et gestion de projet"]}}};
+        function openComp(code){
+            var d = compData[code]; if(!d) return;
+            document.getElementById('cm-eyebrow').textContent = 'RÉFÉRENTIEL BTS SIO · ' + code;
+            document.getElementById('cm-title').textContent = d.title;
+            document.getElementById('cm-ent-h').textContent = d.ent.h;
+            document.getElementById('cm-eco-h').textContent = d.eco.h;
+            document.getElementById('cm-ent-list').innerHTML = d.ent.p.map(function(x){return '<li>'+x+'</li>';}).join('');
+            document.getElementById('cm-eco-list').innerHTML = d.eco.p.map(function(x){return '<li>'+x+'</li>';}).join('');
+            document.getElementById('cm-doc').innerHTML = d.doc
+                ? '<a href="'+d.doc+'" class="btn-preview" style="text-decoration:none;"><i class="fas fa-folder-open"></i> Voir la réalisation détaillée</a><span style="color:#94a3b8;font-size:0.85rem;">Documents complémentaires à venir</span>'
+                : '<span style="color:#94a3b8;">Documentation à venir</span>';
+            var m = document.getElementById('comp-modal'); m.classList.add('show'); document.body.style.overflow='hidden';
+        }
+        function closeComp(){ document.getElementById('comp-modal').classList.remove('show'); document.body.style.overflow=''; }
+        document.getElementById('comp-modal').addEventListener('click', function(e){ if(e.target.id==='comp-modal') closeComp(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeComp(); });
     </script>
 </body>
 </html>
