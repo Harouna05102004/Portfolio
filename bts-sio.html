@@ -136,11 +136,21 @@
         .comp-ref-card:hover::before { opacity: 1; }
 
         .comp-ref-card .code {
-            font-size: 1.3rem;
+            font-size: 2rem;
             font-weight: 800;
             color: var(--accent-cyan);
             margin-bottom: 10px;
             font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .comp-ref-card .topic {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            line-height: 1.1;
         }
 
         .comp-ref-card .title-comp {
@@ -723,26 +733,6 @@
                 <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
             </div>
 
-            <div class="comp-ref-card comp-clickable" onclick="openComp('Déploiement')">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C8</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Installer, tester et déployer une infrastructure</div>
-                <div class="desc">Déploiement des serveurs en machines virtuelles et conteneurs LXC sous Proxmox VE, mise en service et tests de fonctionnement.</div>
-                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
-            </div>
-
-            <div class="comp-ref-card comp-clickable" onclick="openComp('Supervision')">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C12</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Exploiter, dépanner et superviser les services</div>
-                <div class="desc">Supervision avec Checkmk (agents chiffrés TLS) : disponibilité des serveurs et services, alertes en cas de problème.</div>
-                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
-            </div>
-
             <div class="comp-ref-card comp-clickable" onclick="openComp('Parc')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C1</span>
@@ -763,16 +753,6 @@
                 <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
             </div>
 
-            <div class="comp-ref-card comp-clickable" onclick="openComp('Services')">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C5</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Mettre à disposition un service informatique</div>
-                <div class="desc">Hébergement web sécurisé (Apache, VirtualHost, HTTPS) et services VoIP / cloud (Asterisk, Nextcloud) sous Debian 12.</div>
-                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
-            </div>
-
             <div class="comp-ref-card comp-clickable" onclick="openComp('Web')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
                     <span class="code">C11</span>
@@ -780,26 +760,6 @@
                 </div>
                 <div class="title-comp">Développer la présence en ligne de l'organisation</div>
                 <div class="desc">Création du site vitrine de Clean Elephant, une vraie entreprise de nettoyage de vitres : présentation de l'activité, des services et des contacts en ligne.</div>
-                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
-            </div>
-
-            <div class="comp-ref-card comp-clickable" onclick="openComp('Sécurité')">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C13</span>
-                    <span class="status-pill status-done">✓ Acquis</span>
-                </div>
-                <div class="title-comp">Sécuriser les équipements et les usages</div>
-                <div class="desc">Pare-feu OPNsense (tout bloqué sauf nécessaire), bastion SSH (jumphost) et accès distant unique par VPN WireGuard.</div>
-                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
-            </div>
-
-            <div class="comp-ref-card comp-clickable" onclick="openComp('Cyber')">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
-                    <span class="code">C18</span>
-                    <span class="status-pill status-progress">⟳ En cours</span>
-                </div>
-                <div class="title-comp">Garantir disponibilité, intégrité et confidentialité</div>
-                <div class="desc">Chiffrement des flux (TLS), défense en profondeur, stratégie de sauvegarde avec restauration testée et respect du RGPD.</div>
                 <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
             </div>
 
@@ -821,6 +781,56 @@
                 <div class="title-comp">Organiser son développement professionnel</div>
                 <div class="desc">Veille technologique, portfolio en ligne et préparation de certifications (cybersécurité, cloud).</div>
                 <div class="detail-link"><span>En continu</span><i class="fas fa-hourglass-half"></i></div>
+            </div>
+
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Déploiement')">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="topic">Déploiement</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Installer, tester et déployer une infrastructure</div>
+                <div class="desc">Déploiement des serveurs en machines virtuelles et conteneurs LXC sous Proxmox VE, mise en service et tests de fonctionnement.</div>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Supervision')">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="topic">Supervision</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Exploiter, dépanner et superviser les services</div>
+                <div class="desc">Supervision avec Checkmk (agents chiffrés TLS) : disponibilité des serveurs et services, alertes en cas de problème.</div>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Services')">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="topic">Services</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Mettre à disposition un service informatique</div>
+                <div class="desc">Hébergement web sécurisé (Apache, VirtualHost, HTTPS) et services VoIP / cloud (Asterisk, Nextcloud) sous Debian 12.</div>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Sécurité')">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="topic">Sécurité</span>
+                    <span class="status-pill status-done">✓ Acquis</span>
+                </div>
+                <div class="title-comp">Sécuriser les équipements et les usages</div>
+                <div class="desc">Pare-feu OPNsense (tout bloqué sauf nécessaire), bastion SSH (jumphost) et accès distant unique par VPN WireGuard.</div>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="comp-ref-card comp-clickable" onclick="openComp('Cyber')">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                    <span class="topic">Cyber</span>
+                    <span class="status-pill status-progress">⟳ En cours</span>
+                </div>
+                <div class="title-comp">Garantir disponibilité, intégrité et confidentialité</div>
+                <div class="desc">Chiffrement des flux (TLS), défense en profondeur, stratégie de sauvegarde avec restauration testée et respect du RGPD.</div>
+                <div class="detail-link"><span>Détails de la mission</span><i class="fas fa-chevron-right"></i></div>
             </div>
 
         </div>
@@ -1082,7 +1092,7 @@
         var compData = {"C1": {"title": "Gérer le patrimoine informatique", "doc": "glpi-patrimoine.html", "ent": {"h": "Gestion du parc en entreprise", "p": ["Réception et inventaire d'un lot de 200 PC Lenovo ThinkPad (outil OZV)", "Déploiement de 22 écrans et attribution des postes", "Suivi du matériel et des affectations"]}, "eco": {"h": "Inventaire GLPI (projet école)", "p": ["Inventaire automatique du parc via GLPI Agent", "Remontée des informations matérielles et logicielles", "Gestion du cycle de vie des équipements"]}}, "C7": {"title": "Collecte, suivi et orientation des demandes", "doc": "projet-trello.html", "ent": {"h": "Support N1/N2 en entreprise", "p": ["Traitement de tickets via EasyVista et CARINA", "Assistance aux utilisateurs, résolution d'incidents", "Suivi et orientation des demandes"]}, "eco": {"h": "Helpdesk GLPI (projet école)", "p": ["Gestion des tickets et demandes via GLPI", "Organisation en méthode Agile (Trello)", "Catégorisation, priorisation et suivi"]}}, "C11": {"title": "Déployer un service", "doc": "glpi-azure.html", "ent": {"h": "Masterisation en entreprise", "p": ["Masterisation de postes via PXE", "Création de comptes Active Directory", "Préparation des postes pour les nouveaux arrivants"]}, "eco": {"h": "Déploiement GLPI (projet école)", "p": ["Installation de GLPI sur Azure (cloud) et VirtualBox (local)", "Stack LAMP complète sous Debian", "Mise en service et configuration"]}}, "C14": {"title": "Gérer les identités, les accès et le matériel", "doc": "admin-ad.html", "ent": {"h": "Maintenance matérielle en entreprise", "p": ["Démontage / remontage de PC, diagnostic matériel", "Récupération de composants (RAM, SSD)", "Vérification des câbles et des adaptateurs"]}, "eco": {"h": "Active Directory (projet école)", "p": ["Mise en place d'Active Directory et des GPO", "Profils itinérants et contrôle des accès", "Gestion des utilisateurs sur Windows Server"]}}, "C17": {"title": "Concevoir et déployer une infrastructure réseau", "doc": "reseau-vlan.html", "ent": {"h": "Baie réseau en entreprise", "p": ["Dépose et réinstallation complète d'une baie (switch HP PoE, routeur, brassage)", "Mise en place d'un code couleur", "Tests de connectivité RJ45 / Wi-Fi"]}, "eco": {"h": "Réseau segmenté (projet école)", "p": ["Architecture avec VLANs et routage inter-VLAN", "Services DHCP / DNS sur Cisco", "Sécurisation du Wi-Fi (WPA2 / WPA3)"]}}, "C++": {"title": "Assurer la continuité et virtualiser", "doc": "admin-sauvegarde.html", "ent": {"h": "Virtualisation Proxmox en entreprise", "p": ["Installation d'un serveur Proxmox VE (Dell PowerEdge R340) pour un lycée", "Adressage statique et ponts réseau", "Création de machines virtuelles"]}, "eco": {"h": "Sauvegarde & restauration (projet école)", "p": ["Stratégie de sauvegarde planifiée", "Shadow Copies", "Tests de restauration complète après incident simulé"]}}, "Réseau": {"title": "Concevoir une solution d'infrastructure réseau", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Réinstallation d'une baie réseau (switch HP PoE, brassage)", "Maquettes réseau sous Cisco Packet Tracer"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Deux réseaux (vmbr0 / vmbr1) séparés par un pare-feu OPNsense", "Plan d'adressage et segmentation du SI"]}}, "Déploiement": {"title": "Installer, tester et déployer une infrastructure", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Installation d'un serveur Proxmox VE (Dell R340)", "Adressage statique et ponts réseau"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Serveurs en VM et conteneurs LXC sous Proxmox VE", "Mise en service des services du SI"]}}, "Supervision": {"title": "Exploiter, dépanner et superviser les services", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Découverte et installation de CheckMK", "Configuration d'un agent sur un hôte distant"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Supervision CheckMK (agents chiffrés TLS)", "Disponibilité des serveurs et des services"]}}, "Parc": {"title": "Gérer le patrimoine informatique", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Inventaire et gestion ITIL avec GLPI", "Relié à l'Active Directory en LDAP"]}}, "Support": {"title": "Répondre aux incidents et aux demandes (ITIL)", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["Interventions sur site, migration de messagerie POP vers IMAP", "Dépannage d'une caméra de visioconférence AVer, tests Wi-Fi"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Tickets, demandes et incidents via GLPI", "Catégorisation, priorité et suivi"]}}, "Services": {"title": "Mettre à disposition un service informatique", "doc": "tp-apache-https.html", "ent": {"h": "En entreprise", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "TP Apache / HTTPS (projet école)", "p": ["Hébergement web sécurisé (Apache, VirtualHost, HTTPS)", "Services VoIP / cloud (Asterisk, Nextcloud)"]}}, "Web": {"title": "Développer la présence en ligne de l'organisation", "doc": "clean-elephant.html", "ent": {"h": "En entreprise", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Site vitrine pour une vraie entreprise de nettoyage de vitres", "Mise en valeur de l'activité et des services en ligne"]}}, "Sécurité": {"title": "Sécuriser les équipements et les usages", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Pare-feu OPNsense (tout bloqué sauf le nécessaire)", "Bastion SSH (jumphost) et accès distant unique par VPN"]}}, "Cyber": {"title": "Garantir disponibilité, intégrité et confidentialité", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Chiffrement des flux (TLS), défense en profondeur", "Stratégie de sauvegarde avec restauration testée"]}}, "Projet": {"title": "Travailler en mode projet", "doc": "clean-elephant.html", "ent": {"h": "Stage 2ème année", "p": ["(à compléter : je t'envoie les détails)"]}, "eco": {"h": "Projet Clean Elephant (E5)", "p": ["Projet mené en binôme : planning, jalons, répartition des tâches", "Documentation et gestion de projet"]}}};
         function openComp(code){
             var d = compData[code]; if(!d) return;
-            var codeMap={'Réseau':'C17','Déploiement':'C8','Supervision':'C12','Parc':'C1','Support':'C7','Services':'C5','Web':'C11','Sécurité':'C13','Cyber':'C18','Projet':'C14'};
+            var codeMap={'Réseau':'C17','Parc':'C1','Support':'C7','Web':'C11','Projet':'C14'};
             document.getElementById('cm-eyebrow').textContent = 'RÉFÉRENTIEL BTS SIO · ' + (codeMap[code] || code);
             document.getElementById('cm-title').textContent = d.title;
             document.getElementById('cm-ent-h').textContent = d.ent.h;
