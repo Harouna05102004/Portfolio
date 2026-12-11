@@ -92,22 +92,6 @@
             background: rgba(157,80,187,0.1); border: 1px solid var(--accent-purple);
             color: var(--accent-purple); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem;
         }
-        /* Zoom (lightbox) au clic sur une capture */
-        .ce-shot { cursor: zoom-in; }
-        .ce-lightbox {
-            position: fixed; inset: 0; z-index: 9999;
-            background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(5px);
-            display: flex; align-items: center; justify-content: center;
-            padding: 30px; cursor: zoom-out;
-            opacity: 0; transition: opacity .25s ease;
-        }
-        .ce-lightbox.show { opacity: 1; }
-        .ce-lightbox img {
-            max-width: 92vw; max-height: 90vh; border-radius: 10px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-            transform: scale(.9); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
-        }
-        .ce-lightbox.show img { transform: scale(1); }
     </style>
 </head>
 <body>
@@ -270,35 +254,5 @@
     </main>
 
     <script src="script-animation.js"></script>
-    <script>
-        // Zoom au clic sur une capture (clic sur le fond = fermeture, Échap aussi)
-        (function () {
-            var lb = null;
-            function closeLb() {
-                if (!lb) return;
-                var r = lb; lb = null;
-                r.classList.remove('show');
-                setTimeout(function () { r.remove(); }, 260);
-                document.body.style.overflow = '';
-            }
-            document.querySelectorAll('.ce-shot').forEach(function (a) {
-                a.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    if (lb) return;
-                    lb = document.createElement('div');
-                    lb.className = 'ce-lightbox';
-                    var img = document.createElement('img');
-                    img.src = a.getAttribute('href');
-                    img.alt = a.querySelector('img') ? a.querySelector('img').alt : '';
-                    lb.appendChild(img);
-                    document.body.appendChild(lb);
-                    document.body.style.overflow = 'hidden';
-                    requestAnimationFrame(function () { lb.classList.add('show'); });
-                    lb.addEventListener('click', closeLb);
-                });
-            });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
-        })();
-    </script>
 </body>
 </html>

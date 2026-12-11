@@ -425,7 +425,7 @@
                         <ul class="menu">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="index.html#about">À propos</a></li>
-                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="index.html#competences">Compétences</a></li>
                 
                 <li><a href="bts-sio.html" class="active">BTS SIO</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
@@ -449,6 +449,9 @@
             </button>
             <button class="year-tab" onclick="switchTab('entreprise', this)">
                 <i class="fas fa-briefcase"></i> Entreprise
+            </button>
+            <button class="year-tab" onclick="switchTab('veille', this)">
+                <i class="fas fa-rss"></i> Veille techno
             </button>
         </div>
     </div>
@@ -975,6 +978,62 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- ===== VEILLE TECHNOLOGIQUE ===== -->
+    <div class="tab-content" id="tab-veille">
+        <!-- Bannière -->
+        <div style="max-width:1200px;margin:0 auto 30px;padding:0 30px;">
+            <div class="stage-banner" style="border-color:rgba(0,212,255,0.35);">
+                <div class="stage-logo" style="background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));">
+                    <i class="fas fa-rss" style="color:#fff;font-size:2.2rem;"></i>
+                </div>
+                <div class="stage-info">
+                    <h2>Veille technologique</h2>
+                    <p><i class="fas fa-crosshairs"></i> Th&egrave;me : la cybers&eacute;curit&eacute; et la s&eacute;curit&eacute; des r&eacute;seaux</p>
+                    <p><i class="fas fa-sync"></i> Suivi r&eacute;gulier des menaces, bonnes pratiques et nouvelles technologies</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- M&eacute;thode & sources -->
+        <div style="max-width:1200px;margin:0 auto 24px;padding:0 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+            <div class="comp-ref-card">
+                <div class="title-comp"><i class="fas fa-bullseye" style="color:var(--accent-cyan);"></i> Pourquoi ce th&egrave;me</div>
+                <div class="desc">La cybers&eacute;curit&eacute; est au c&oelig;ur de mon projet professionnel (option SISR). La menace &eacute;volue vite : il est essentiel de rester &agrave; jour sur les attaques, les failles et les moyens de s&apos;en prot&eacute;ger.</div>
+            </div>
+            <div class="comp-ref-card">
+                <div class="title-comp"><i class="fas fa-tools" style="color:var(--accent-purple);"></i> Mes outils de veille</div>
+                <div class="desc">Agr&eacute;gateur RSS (Feedly), newsletters sp&eacute;cialis&eacute;es, comptes X / LinkedIn d&apos;experts, alertes Google sur mes mots-cl&eacute;s et podcasts tech.</div>
+            </div>
+            <div class="comp-ref-card">
+                <div class="title-comp"><i class="fas fa-book-open" style="color:#10b981;"></i> Mes sources principales</div>
+                <div class="desc">ANSSI (cyber.gouv.fr), Le MagIT, ZDNet, Bleeping Computer, Korben, Reddit r/netsec et le blog de Fortinet.</div>
+            </div>
+        </div>
+
+        <!-- Sujets suivis -->
+        <div style="max-width:1200px;margin:0 auto;padding:0 30px 10px;">
+            <h2 style="font-size:1.4rem;color:#0f172a;margin:10px 0 18px;"><i class="fas fa-newspaper" style="color:var(--accent-cyan);"></i> Sujets suivis r&eacute;cemment</h2>
+        </div>
+        <div class="comp-grid">
+            <div class="comp-ref-card" style="border-left-color:#ef4444;">
+                <div class="title-comp">Ran&ccedil;ongiciels &amp; Ransomware-as-a-Service</div>
+                <div class="desc">Mont&eacute;e des attaques par ran&ccedil;ongiciel en tant que service, double extorsion, et strat&eacute;gies de sauvegarde / restauration pour s&apos;en prot&eacute;ger.</div>
+            </div>
+            <div class="comp-ref-card" style="border-left-color:var(--accent-cyan);">
+                <div class="title-comp">Mod&egrave;le Zero Trust</div>
+                <div class="desc">&laquo; Ne jamais faire confiance, toujours v&eacute;rifier &raquo; : segmentation r&eacute;seau, authentification forte (MFA) et contr&ocirc;le d&apos;acc&egrave;s au plus pr&egrave;s des ressources.</div>
+            </div>
+            <div class="comp-ref-card" style="border-left-color:var(--accent-purple);">
+                <div class="title-comp">IA et cybers&eacute;curit&eacute;</div>
+                <div class="desc">L&apos;IA utilis&eacute;e autant par les attaquants (phishing, deepfakes) que par les d&eacute;fenseurs (d&eacute;tection d&apos;anomalies, SOC augment&eacute;).</div>
+            </div>
+            <div class="comp-ref-card" style="border-left-color:#f59e0b;">
+                <div class="title-comp">Failles critiques (CVE) &amp; 0-day</div>
+                <div class="desc">Suivi des vuln&eacute;rabilit&eacute;s majeures et des correctifs, pour comprendre l&apos;importance des mises &agrave; jour et de la gestion des correctifs.</div>
+            </div>
+        </div>
     </div>
 
     <!-- ===== SECTION PDF ===== -->

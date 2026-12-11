@@ -21,7 +21,40 @@ document.addEventListener('DOMContentLoaded', () => {
     initGradientAnimation();
     initLazyLoad();
     initHoverEffects();
+    initImageZoom();
 });
+
+// ==================== ZOOM IMAGES (lightbox global) ==================== //
+function initImageZoom() {
+    const selector = 'a[href$=".png"], a[href$=".jpg"], a[href$=".jpeg"], a[href$=".webp"], a[href$=".gif"]';
+    let overlay = null;
+    function closeZoom() {
+        if (!overlay) return;
+        const ref = overlay; overlay = null;
+        ref.classList.remove('show');
+        setTimeout(() => ref.remove(), 260);
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll(selector).forEach((a) => {
+        a.style.cursor = 'zoom-in';
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (overlay) return;
+            overlay = document.createElement('div');
+            overlay.className = 'img-zoom-overlay';
+            const img = document.createElement('img');
+            img.src = a.getAttribute('href');
+            const inner = a.querySelector('img');
+            img.alt = inner ? inner.alt : '';
+            overlay.appendChild(img);
+            document.body.appendChild(overlay);
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => overlay.classList.add('show'));
+            overlay.addEventListener('click', closeZoom);
+        });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
+}
 
 // ==================== CANVAS PARTICLES ==================== //
 function initCanvas() {
