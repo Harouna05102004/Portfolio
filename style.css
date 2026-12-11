@@ -291,26 +291,46 @@ section {
     margin: 0 auto;
 }
 
+.photo-wrapper {
+    animation: floatPhoto 6s ease-in-out infinite;
+}
 .photo-wrapper::before {
     content: '';
     position: absolute;
-    inset: -10px;
-    background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
-    border-radius: 20px;
+    inset: -18px;
+    background: radial-gradient(circle, rgba(0,212,255,0.55), rgba(157,80,187,0.35) 60%, transparent 75%);
+    border-radius: 50%;
     z-index: -1;
-    opacity: 0.3;
-    filter: blur(20px);
+    opacity: 0.6;
+    filter: blur(26px);
+    animation: glowPulse 5s ease-in-out infinite;
 }
 
-.photo-container img {
+.photo-wrapper img {
     width: 100%;
-    border-radius: 20px;
-    box-shadow: var(--shadow-lg);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 28%;
+    border: 3px solid var(--accent-cyan);
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    box-shadow: 0 0 36px rgba(0, 212, 255, 0.45), 0 18px 48px rgba(0, 0, 0, 0.45);
+    animation: morphPhoto 11s ease-in-out infinite;
     transition: var(--transition);
 }
 
-.photo-container img:hover {
-    transform: scale(1.05);
+.photo-wrapper img:hover { transform: scale(1.04); }
+
+@keyframes floatPhoto {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+}
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.75; }
+}
+@keyframes morphPhoto {
+    0%, 100% { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+    50% { border-radius: 42% 58% 46% 54% / 50% 52% 48% 50%; }
 }
 
 /* Cartes d'information */
@@ -2112,15 +2132,15 @@ canvas#bg-canvas { display: none !important; }
 .hero-section { position: relative; }
 .efrei-vertical {
     position: absolute;
-    top: 50%;
-    width: 290px;
+    top: 40%;
+    width: 280px;
     opacity: 0.9;
     pointer-events: none;
     z-index: 0;
 }
-.efrei-vertical.left  { left: calc((100vw - 1300px) / 4 - 46px);  transform: translateY(-50%) rotate(-90deg); }
-.efrei-vertical.right { right: calc((100vw - 1300px) / 4 - 46px); transform: translateY(-50%) rotate(90deg); }
-@media (max-width: 1440px) { .efrei-vertical { display: none; } }
+.efrei-vertical.left  { left: calc((100vw - 1300px) / 6 - 30px);  transform: translateY(-50%) rotate(-90deg); }
+.efrei-vertical.right { right: calc((100vw - 1300px) / 6 - 30px); transform: translateY(-50%) rotate(90deg); }
+@media (max-width: 1500px) { .efrei-vertical { display: none; } }
 
 /* Projets réalisés (BTS SIO 1ère année) : 2 colonnes côte à côte */
 #tab-an1 .grid-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 22px; max-width: 1240px; margin: 0 auto; }

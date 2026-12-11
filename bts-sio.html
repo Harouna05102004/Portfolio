@@ -413,9 +413,20 @@
         }
         .zoom-overlay.show .zoomed-img { transform: scale(1); }
         #tab-entreprise .stage-logo img { cursor: zoom-in; }
+        /* Fond animé 3D (tore de points) : fond clair sur html, canvas derrière le contenu */
+        html {
+            background:
+                radial-gradient(1000px 520px at 88% -5%, rgba(0,212,255,0.07), transparent 58%),
+                radial-gradient(900px 560px at -5% 108%, rgba(157,80,187,0.06), transparent 55%),
+                linear-gradient(180deg, #eef2f8 0%, #e6ebf3 100%) !important;
+            background-attachment: fixed;
+        }
+        body { background: transparent !important; }
+        #lab-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     </style>
 </head>
 <body>
+    <canvas id="lab-canvas"></canvas>
     <canvas id="bg-canvas"></canvas>
 
     <nav class="navbar">
@@ -452,6 +463,9 @@
             </button>
             <button class="year-tab" onclick="switchTab('veille', this)">
                 <i class="fas fa-rss"></i> Veille techno
+            </button>
+            <button class="year-tab" onclick="switchTab('lab', this)">
+                <i class="fas fa-server"></i> Lab
             </button>
         </div>
     </div>
@@ -1036,6 +1050,39 @@
         </div>
     </div>
 
+    <!-- ===== LAB (homelab / datacenter) ===== -->
+    <div class="tab-content" id="tab-lab">
+        <div style="max-width:1200px;margin:0 auto 30px;padding:0 30px;">
+            <div class="stage-banner" style="border-color:rgba(0,212,255,0.35);">
+                <div class="stage-logo" style="background:linear-gradient(135deg,#00d4ff,#9d50bb);">
+                    <i class="fas fa-server" style="color:#fff;font-size:2.2rem;"></i>
+                </div>
+                <div class="stage-info">
+                    <h2>Lab &middot; Homelab &amp; Datacenter</h2>
+                    <p><i class="fas fa-microchip"></i> Mon infrastructure personnelle mont&eacute;e sur un mini PC sous Proxmox VE</p>
+                    <p><i class="fas fa-network-wired"></i> Un vrai syst&egrave;me d&apos;information d&apos;entreprise, de A &agrave; Z</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width:1200px;margin:0 auto 10px;padding:0 30px;">
+            <a href="clean-elephant.html" class="comp-ref-card" style="display:block;border-left-color:var(--accent-cyan);">
+                <div class="title-comp" style="font-size:1.35rem;"><i class="fas fa-warehouse" style="color:var(--accent-cyan);"></i> Clean Elephant &middot; Homelab Proxmox</div>
+                <div class="desc">Serveur physique (mini PC, 16 Go de RAM, Proxmox VE) h&eacute;bergeant un SI complet : Active Directory, GLPI, CheckMK, pare-feu OPNsense, VPN WireGuard, bastion SSH et serveur web, segment&eacute; en r&eacute;seau isol&eacute;. Projet E5 r&eacute;alis&eacute; pour une vraie entreprise de nettoyage de vitres.</div>
+                <div class="detail-link"><span>Voir le projet en d&eacute;tail</span><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+        <div class="comp-grid" style="margin-top:4px;">
+            <div class="comp-ref-card"><div class="title-comp">Proxmox VE</div><div class="desc">Virtualisation : machines virtuelles (Windows, OPNsense) et conteneurs LXC pour les services Linux.</div></div>
+            <div class="comp-ref-card"><div class="title-comp">Active Directory</div><div class="desc">Domaine cleanelephant.local : unit&eacute;s d&apos;organisation, groupes, GPO et gestion des acc&egrave;s.</div></div>
+            <div class="comp-ref-card"><div class="title-comp">GLPI</div><div class="desc">Gestion de parc et tickets (ITIL), inventaire automatique du mat&eacute;riel.</div></div>
+            <div class="comp-ref-card"><div class="title-comp">CheckMK</div><div class="desc">Supervision des services et des h&ocirc;tes avec des agents chiffr&eacute;s en TLS.</div></div>
+            <div class="comp-ref-card"><div class="title-comp">OPNsense + WireGuard</div><div class="desc">Pare-feu entre les r&eacute;seaux et VPN comme seul acc&egrave;s distant, chiffr&eacute; de bout en bout.</div></div>
+            <div class="comp-ref-card"><div class="title-comp">Bastion SSH</div><div class="desc">Point d&apos;entr&eacute;e unique (jumphost) vers les serveurs, une seule porte SSH ouverte.</div></div>
+        </div>
+    </div>
+
     <!-- ===== SECTION PDF ===== -->
     <div class="pdf-section">
         <div class="pdf-card">
@@ -1122,6 +1169,45 @@
                 });
             });
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+        })();
+
+        // ===== Fond animé : tore noué (torus knot) de points qui tourne =====
+        (function () {
+            var canvas = document.getElementById('lab-canvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var W, H;
+            function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+            var pts = [], P = 2, Q = 3, N = 820;
+            for (var i = 0; i < N; i++) {
+                var t = i / N * Math.PI * 2;
+                var r = Math.cos(Q * t) + 2.2;
+                pts.push([r * Math.cos(P * t), r * Math.sin(P * t), -Math.sin(Q * t)]);
+            }
+            var ang = 0;
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                var cx = W * 0.5, cy = H * 0.42, scale = Math.min(W, H) * 0.16;
+                ang += 0.0035;
+                var ax = ang * 0.6, ay = ang;
+                var ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay);
+                for (var j = 0; j < pts.length; j++) {
+                    var x = pts[j][0], y = pts[j][1], z = pts[j][2];
+                    var x1 = x * cb - z * sb, z1 = x * sb + z * cb;
+                    var y1 = y * ca - z1 * sa, z2 = y * sa + z1 * ca;
+                    var persp = 4 / (4 + z2);
+                    var sx = cx + x1 * scale * persp, sy = cy + y1 * scale * persp;
+                    var size = Math.max(0.5, 1.9 * persp);
+                    var alpha = 0.06 + 0.16 * persp;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, size, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 180, 220, ' + alpha.toFixed(3) + ')';
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
         })();
     </script>
 </body>
